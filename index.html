@@ -850,7 +850,6 @@
             const bitrate = qariProfile?.bitrate || 128;
             const url = `https://cdn.islamic.network/quran/audio/${bitrate}/${slug}/${ayahList[idx]}.mp3`;
             const audio = new Audio(url);
-            audio.crossOrigin = 'anonymous';
             audio.playbackRate = Math.max(0.7, Math.min(1.25, rate));
             activeAudioPlayer = audio;
             updateVoiceStatusBadge('playing', 'ক্বারী তিলাওয়াত...');

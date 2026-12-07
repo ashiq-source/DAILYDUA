@@ -672,7 +672,7 @@
         // =========================================================================
         const QARI_PROFILES = [
             { id: 'qari_alafasy', name: 'শায়খ মিশারী রাশিদ আল-আফাসী (মধুর তিলাওয়াত)', cdnSlug: 'ar.alafasy', rateFactor: 0.96, pitch: 1.0 },
-            { id: 'qari_abdulbasit', name: 'শায়খ আব্দুল বাসিত আব্দুস সামাদ (তাজবীদ)', cdnSlug: 'ar.abdulbasitmurattal', rateFactor: 0.88, pitch: 0.96 },
+            { id: 'qari_abdulbasit', name: 'শায়খ আব্দুল বাসিত আব্দুস সামাদ (তাজবীদ)', cdnSlug: 'ar.abdulbasitmurattal', bitrate: 192, rateFactor: 0.88, pitch: 0.96 },
             { id: 'qari_husary', name: 'শায়খ মাহমুদ খলিল আল-হুসারী (উস্তাদ লয়)', cdnSlug: 'ar.husary', rateFactor: 0.84, pitch: 0.94 },
             { id: 'qari_minshawi', name: 'শায়খ সিদ্দিক আল-মিনশাভী (আবেগপূর্ণ কণ্ঠ)', cdnSlug: 'ar.minshawi', rateFactor: 0.90, pitch: 0.98 },
             { id: 'qari_maher', name: 'শায়খ মাহের আল-মুয়াইকিলি (হারাম শরীফ)', cdnSlug: 'ar.mahermuaiqly', rateFactor: 1.02, pitch: 1.02 },
@@ -847,7 +847,8 @@
                 return;
             }
             const slug = qariProfile?.cdnSlug || 'ar.alafasy';
-            const url = `https://cdn.islamic.network/quran/audio/128/${slug}/${ayahList[idx]}.mp3`;
+            const bitrate = qariProfile?.bitrate || 128;
+            const url = `https://cdn.islamic.network/quran/audio/${bitrate}/${slug}/${ayahList[idx]}.mp3`;
             const audio = new Audio(url);
             audio.crossOrigin = 'anonymous';
             audio.playbackRate = Math.max(0.7, Math.min(1.25, rate));

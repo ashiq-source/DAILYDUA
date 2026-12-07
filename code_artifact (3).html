@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দোয়ার অ্যাপ — বাংলাদেশ সুন্নি নামাজের সময়সূচি ও সিলেবল তিলাওয়াত</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Amiri / Noto Naskh Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif']
+                    },
+                    colors: {
+                        ivory: '#F8F7F5',
+                        goldWarm: '#DFB977',
+                        charcoalMain: '#36333A',
+                        charcoalDeep: '#28252B',
+                        goldLight: '#EAD09D',
+                        goldRich: '#C69E59',
+                        darkBg: '#1C1A1F',
+                        darkCard: '#29262D',
+                        darkBorder: '#3D3942'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .islamic-geo {
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(223, 185, 119, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(196, 155, 87, 0.15) 0%, transparent 45%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 14px);
+        }
+        .gold-hero-card {
+            background: linear-gradient(135deg, #E8CA93 0%, #D9B370 52%, #C49B57 100%);
+        }
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            line-height: 2.35;
+            direction: rtl;
+        }
+        .syllable-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.22rem 0.55rem;
+            margin: 0.18rem;
+            border-radius: 0.65rem;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .syllable-chip:hover {
+            transform: translateY(-2px);
+        }
+        .syllable-chip.active-chip {
+            background-color: #DFB977 !important;
+            color: #28252B !important;
+            border-color: #B48A45 !important;
+            box-shadow: 0 4px 12px rgba(223, 185, 119, 0.45);
+            transform: scale(1.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .tap-pop:active {
+            animation: popScale 0.15s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-ivory text-[#2F2C33] dark:bg-darkBg dark:text-slate-100 min-h-screen transition-colors duration-200 pb-24">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-charcoalMain text-white shadow-lg islamic-geo border-b border-goldWarm/20">
+        <div class="max-w-4xl mx-auto px-4 pt-3.5 pb-3.5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Custom Graphical Islamic Arch + Mosque + Crescent & Star Emblem Logo -->
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F0D7A7] via-goldWarm to-[#B28741] p-0.5 shadow-lg shadow-black/30 shrink-0">
+                        <div class="w-full h-full rounded-[14px] bg-charcoalDeep flex items-center justify-center relative overflow-hidden">
+                            <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="দোয়ার অ্যাপ লোগো">
+                                <defs>
+                                    <linearGradient id="goldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F5E1B8"/>
+                                        <stop offset="50%" stop-color="#DFB977"/>
+                                        <stop offset="100%" stop-color="#B58A43"/>
+                                    </linearGradient>
+                                    <linearGradient id="charcoalDome" x1="32" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#4A4650"/>
+                                        <stop offset="100%" stop-color="#28252B"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="13" y="13" width="38" height="38" rx="6" stroke="url(#goldGrad)" stroke-width="1.6" stroke-opacity="0.75"/>
+                                <rect x="13" y="13" width="38" height="38" rx="6" transform="rotate(45 32 32)" stroke="url(#goldGrad)" stroke-width="1.4" stroke-opacity="0.55"/>
+                                <path d="M24 11.5C19.8 12.6 17 16.5 17 21C17 26.5 21.5 31 27 31C29.8 31 32.3 29.8 34.1 27.9C32.9 28.4 31.6 28.6 30.2 28.6C25.1 28.6 21 24.5 21 19.4C21 16.2 22.1 13.4 24 11.5Z" fill="url(#goldGrad)"/>
+                                <path d="M41 13L42.3 16.2L45.7 16.5L43.1 18.7L43.9 22L41 20.2L38.1 22L38.9 18.7L36.3 16.5L39.7 16.2L41 13Z" fill="#F5E1B8"/>
+                                <path d="M21 44C21 36.5 26 31.5 32 28.5C38 31.5 43 36.5 43 44H21Z" fill="url(#charcoalDome)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                                <path d="M32 24V28.5" stroke="#F5E1B8" stroke-width="1.8" stroke-linecap="round"/>
+                                <rect x="15.5" y="31" width="3.2" height="15" rx="1.2" fill="url(#goldGrad)"/>
+                                <rect x="45.3" y="31" width="3.2" height="15" rx="1.2" fill="url(#goldGrad)"/>
+                                <path d="M13 46H51V49.5C51 50.6 50.1 51.5 49 51.5H15C13.9 51.5 13 50.6 13 49.5V46Z" fill="url(#goldGrad)"/>
+                                <path d="M28.5 46V41.5C28.5 39.6 30.1 38 32 38C33.9 38 35.5 39.6 35.5 41.5V46H28.5Z" fill="#DFB977"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight truncate text-white">দোয়ার অ্যাপ</h1>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldWarm/20 text-goldLight border border-goldWarm/40 shrink-0">
+                                বাংলাদেশ সুন্নি
+                            </span>
+                        </div>
+                        <p id="headerLiveDate" class="text-xs text-stone-300 truncate mt-0.5">চিরস্থায়ী নামাজের ক্যালেন্ডার ও সিলেবল তিলাওয়াত</p>
+                    </div>
+                </div>
+
+                <!-- Qibla Compass & Theme Toggle Buttons -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="openQiblaBtn" type="button" aria-label="কিবলা কম্পাস"
+                        class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-goldWarm/35 text-goldLight text-xs font-bold flex items-center gap-1.5 transition cursor-pointer tap-pop">
+                        <span>🧭</span>
+                        <span class="hidden sm:inline">কিবলা</span>
+                    </button>
+                    <button id="themeToggleBtn" type="button" aria-label="ডার্ক বা লাইট মোড"
+                        class="p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-goldWarm/30 text-goldLight transition cursor-pointer tap-pop">
+                        <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <div class="grid grid-cols-3 gap-2 mt-3.5 bg-charcoalDeep/90 p-1.5 rounded-2xl border border-white/10">
+                <button type="button" data-tab="waqt"
+                    class="main-tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-goldWarm text-charcoalDeep shadow-sm">
+                    ৫ ওয়াক্তের দোয়া
+                </button>
+                <button type="button" data-tab="tasbih"
+                    class="main-tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-stone-200 hover:bg-white/10">
+                    ডিজিটাল তসবিহ
+                </button>
+                <button type="button" data-tab="daily"
+                    class="main-tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-stone-200 hover:bg-white/10">
+                    দৈনন্দিন দোয়া
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BANGLADESH SUNNI / HANAFI PERPETUAL PRAYER CALENDAR ==================== -->
+    <section id="bdPerpetualCalendarSection" class="relative pb-3">
+        <div class="bg-charcoalMain islamic-geo h-36 sm:h-40 rounded-b-[2.25rem] shadow-md"></div>
+
+        <div class="max-w-4xl mx-auto px-4 -mt-32 sm:-mt-36 space-y-4 relative z-10">
+            <!-- Signature Champagne Gold Hero Card -->
+            <div class="gold-hero-card rounded-3xl p-4 sm:p-6 shadow-xl shadow-stone-900/15 border border-[#F5E1B8]/70 relative overflow-hidden text-charcoalDeep">
+                <!-- Mosque Silhouette SVG -->
+                <svg viewBox="0 0 320 150" class="w-44 sm:w-56 h-auto absolute left-2 bottom-0 opacity-90 pointer-events-none select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 135C45 122 85 124 125 134C165 144 205 140 245 125C205 146 155 150 110 142C65 134 30 135 5 135Z" fill="#36333A"/>
+                    <path d="M22 132C55 123 90 125 125 133C155 140 185 138 215 128C185 142 150 145 115 138C80 131 48 131 22 132Z" fill="#36333A" fill-opacity="0.75"/>
+                    <rect x="44" y="42" width="7" height="84" rx="2" fill="#36333A"/>
+                    <path d="M42 44L47.5 28L53 44H42Z" fill="#36333A"/>
+                    <circle cx="47.5" cy="25" r="2" fill="#36333A"/>
+                    <path d="M60 126V102C60 91 68 84 77 80C86 84 94 91 94 102V126H60Z" fill="#36333A"/>
+                    <path d="M92 128V94C92 76 107 64 124 56C141 64 156 76 156 94V128H92Z" fill="#36333A"/>
+                    <path d="M124 44V56" stroke="#36333A" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M126 42C123.5 42.6 122 44.8 122 47.2C122 50 124.2 52.2 127 52.2C128.4 52.2 129.6 51.6 130.5 50.6C129.4 51 128.2 51 127.1 50.6C124.8 49.7 123.8 47.1 124.7 44.8C125.1 43.7 125.5 42.8 126 42Z" fill="#36333A"/>
+                    <path d="M154 126V104C154 94 161 88 169 84C177 88 184 94 184 104V126H154Z" fill="#36333A"/>
+                    <rect x="190" y="64" width="6" height="62" rx="2" fill="#36333A"/>
+                    <path d="M188 65L193 52L198 65H188Z" fill="#36333A"/>
+                </svg>
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+                    <div class="flex items-center gap-2.5">
+                        <button id="heroBellToggleBtn" type="button" title="এলার্ম ও রিমাইন্ডার সেটিংস"
+                            class="w-11 h-11 rounded-2xl bg-white/85 hover:bg-white text-charcoalMain flex items-center justify-center shadow-sm transition cursor-pointer tap-pop relative">
+                            <span id="heroBellIcon" class="text-lg">⏰</span>
+                            <span id="activeAlarmCountBadge" class="absolute -top-1.5 -right-1.5 px-1.5 py-0.2 rounded-full bg-charcoalMain text-goldLight text-[10px] font-extrabold border border-goldWarm">৭</span>
+                        </button>
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-charcoalMain text-goldLight">
+                                    বিভাগীয় চিরস্থায়ী সূচি
+                                </span>
+                                <span id="currentRunningWaqtBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/85 text-charcoalDeep">
+                                    চলমান: আসর
+                                </span>
+                            </div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-charcoalDeep mt-1">
+                                <span id="calDistrictTitle">ঢাকা বিভাগ</span>
+                            </h2>
+                            <p class="text-xs font-semibold text-charcoalDeep/80" id="calDateSubtitle"></p>
+                        </div>
+                    </div>
+
+                    <div class="self-end sm:self-center text-right ml-auto">
+                        <p class="text-xs font-bold text-white/95 drop-shadow-xs">পরবর্তী ওয়াক্ত / ইফতার-সেহরি</p>
+                        <p id="nextPrayerNameLabel" class="text-2xl sm:text-3xl font-extrabold text-charcoalDeep leading-tight mt-0.5">মাগরিব</p>
+                        <p id="nextPrayerCountdown" class="text-lg sm:text-xl font-extrabold text-charcoalDeep tracking-wide">--:--:--</p>
+                        <div class="mt-2.5 flex flex-wrap items-center justify-end gap-2">
+                            <button id="openAlarmModalBtn" type="button"
+                                class="px-3.5 py-2 rounded-xl bg-charcoalMain hover:bg-charcoalDeep text-goldLight text-xs font-bold shadow-md transition cursor-pointer tap-pop">
+                                ⏰ এলার্ম রিমাইন্ডার
+                            </button>
+                            <button id="calMonthToggleBtn" type="button"
+                                class="px-3.5 py-2 rounded-xl bg-charcoalMain hover:bg-charcoalDeep text-white text-xs font-bold shadow-md transition cursor-pointer tap-pop">
+                                📅 মাসিক সূচি
+                            </button>
+                            <button id="openQiblaHeroBtn" type="button"
+                                class="px-3 py-2 rounded-xl bg-charcoalMain/90 hover:bg-charcoalDeep text-goldLight text-xs font-bold shadow-md transition cursor-pointer tap-pop">
+                                🧭 কিবলা
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Bar: 8 Divisions Selector, Date Picker, GPS -->
+            <div class="bg-white dark:bg-darkCard rounded-2xl p-3 shadow-sm border border-stone-200/80 dark:border-darkBorder flex flex-wrap items-center gap-2">
+                <select id="bdDivisionSelect" aria-label="বাংলাদেশের বিভাগ নির্বাচন"
+                    class="bg-ivory dark:bg-darkBg border border-stone-300 dark:border-darkBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-charcoalDeep dark:text-goldLight focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                </select>
+
+                <input id="calDatePicker" type="date" aria-label="তারিখ নির্বাচন"
+                    class="bg-ivory dark:bg-darkBg border border-stone-300 dark:border-darkBorder rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-charcoalDeep dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-goldWarm">
+
+                <button id="calTodayBtn" type="button"
+                    class="px-3 py-2 rounded-xl bg-ivory hover:bg-stone-200/70 dark:bg-darkBg border border-stone-300 dark:border-darkBorder text-xs font-bold text-charcoalDeep dark:text-slate-200 transition cursor-pointer">
+                    আজ
+                </button>
+
+                <button id="calGpsBtn" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-charcoalMain hover:bg-charcoalDeep text-goldLight text-xs font-bold shadow-xs transition cursor-pointer">
+                    📍 আমার লোকেশন
+                </button>
+            </div>
+
+            <!-- Sehri & Iftar Highlight Banner Cards -->
+            <div id="bdSehriIftarGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+            <!-- 6-Card Graphical Prayer Times Grid (Start-End Times & Active Running Waqt Highlighted) -->
+            <div id="bdPrayerTilesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+            <!-- Prohibited / Makruh Times Note -->
+            <div id="bdProhibitedBar" class="bg-white dark:bg-darkCard border border-stone-200/80 dark:border-darkBorder rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-700 dark:text-stone-300 shadow-2xs"></div>
+
+            <!-- Expandable Monthly Perpetual Calendar Table -->
+            <div id="bdMonthlyCalendarPanel" class="hidden bg-charcoalMain text-white border border-goldWarm/30 rounded-3xl p-4 space-y-3 shadow-xl">
+                <div class="flex items-center justify-between gap-2">
+                    <button id="calPrevMonthBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">← পূর্ববর্তী মাস</button>
+                    <h3 id="calMonthlyTitle" class="text-sm sm:text-base font-bold text-goldLight">মাসিক নামাজের সময়সূচি</h3>
+                    <button id="calNextMonthBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">পরবর্তী মাস →</button>
+                </div>
+                <div class="overflow-x-auto max-h-72 rounded-2xl border border-white/10">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead class="bg-charcoalDeep text-goldLight sticky top-0">
+                            <tr>
+                                <th class="p-2.5">তারিখ</th>
+                                <th class="p-2.5">সাহরি শেষ</th>
+                                <th class="p-2.5">ফজর</th>
+                                <th class="p-2.5">সূর্যোদয়</th>
+                                <th class="p-2.5">যোহর</th>
+                                <th class="p-2.5">আসর (হানাফি)</th>
+                                <th class="p-2.5">মাগরিব / ইফতার</th>
+                                <th class="p-2.5">এশা</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bdMonthlyRows" class="divide-y divide-white/10"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QIBLA COMPASS MODAL ==================== -->
+    <div id="qiblaModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-charcoalMain text-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-goldWarm/30 relative">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-goldLight">কিবলার দিক নির্ণয় (মক্কা শরীফ)</h3>
+                    <p id="qiblaLocationText" class="text-xs text-stone-300">ঢাকা বিভাগ থেকে কিবলার কোণ: ২৭৭.৫° পশ্চিম</p>
+                </div>
+                <button id="closeQiblaTopBtn" type="button" aria-label="বন্ধ করুন"
+                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center justify-center my-4 relative">
+                <div class="self-end mr-6 mb-1 flex items-center gap-1.5 bg-charcoalDeep px-3 py-1 rounded-xl border border-goldWarm/40">
+                    <span class="text-base">🕋</span>
+                    <span id="qiblaDegreeBadge" class="text-xs font-extrabold text-goldLight">২৭৮°</span>
+                </div>
+
+                <div class="relative w-64 h-64 flex items-center justify-center">
+                    <svg id="qiblaCompassSvg" viewBox="0 0 240 240" class="w-full h-full transition-transform duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="120" cy="120" r="102" stroke="#DFB977" stroke-width="6"/>
+                        <circle cx="120" cy="120" r="88" stroke="#DFB977" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+                        <text x="120" y="42" text-anchor="middle" fill="#DFB977" font-size="20" font-weight="bold">N</text>
+                        <text x="200" y="127" text-anchor="middle" fill="#DFB977" font-size="20" font-weight="bold">E</text>
+                        <text x="120" y="210" text-anchor="middle" fill="#DFB977" font-size="20" font-weight="bold">S</text>
+                        <text x="40" y="127" text-anchor="middle" fill="#DFB977" font-size="20" font-weight="bold">W</text>
+                        <g id="qiblaNeedleGroup" transform="rotate(278 120 120)">
+                            <polygon points="120,46 134,120 106,120" fill="#DFB977"/>
+                            <polygon points="120,194 134,120 106,120" fill="#DFB977" fill-opacity="0.35"/>
+                            <circle cx="120" cy="120" r="11" fill="#36333A" stroke="#DFB977" stroke-width="4"/>
+                        </g>
+                    </svg>
+                </div>
+                <p class="text-xs text-center text-stone-300 mt-2">বাংলাদেশ থেকে কিবলা পশ্চিম দিকে (প্রায় ২৭৭° – ২৭৮°)</p>
+            </div>
+
+            <button id="closeQiblaBottomBtn" type="button"
+                class="w-full mt-2 py-3 rounded-2xl border border-goldWarm/60 hover:bg-white/10 text-white font-bold text-sm transition cursor-pointer">
+                বন্ধ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ALARM & REMINDER SETTINGS MODAL ==================== -->
+    <div id="alarmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-charcoalMain text-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-goldWarm/35 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-goldLight">⏰ নামাজ, সেহরি ও ইফতার এলার্ম</h3>
+                    <p class="text-xs text-stone-300">যে ওয়াক্ত বা সময়ের এলার্ম চান তা চালু করুন</p>
+                </div>
+                <button id="closeAlarmTopBtn" type="button" aria-label="বন্ধ করুন"
+                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="bg-charcoalDeep rounded-2xl p-3 mb-3.5 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-goldLight">রিমাইন্ডার সময়:</span>
+                    <select id="alarmOffsetSelect" class="bg-charcoalMain border border-goldWarm/40 rounded-xl px-2.5 py-1 text-xs font-bold text-white focus:outline-none">
+                        <option value="0">ঠিক ওয়াক্তের সময়</option>
+                        <option value="5">৫ মিনিট পূর্বে</option>
+                        <option value="10">১০ মিনিট পূর্বে</option>
+                        <option value="15">১৫ মিনিট পূর্বে</option>
+                    </select>
+                </div>
+                <button id="testAlarmSoundBtn" type="button"
+                    class="px-3 py-1.5 rounded-xl bg-goldWarm hover:bg-goldLight text-charcoalDeep text-xs font-extrabold transition cursor-pointer tap-pop">
+                    🔔 এলার্ম টেস্ট
+                </button>
+            </div>
+
+            <div id="alarmItemsList" class="space-y-2"></div>
+
+            <div class="mt-4 flex items-center gap-2">
+                <button id="enableAllAlarmsBtn" type="button"
+                    class="flex-1 py-2.5 rounded-xl bg-goldWarm text-charcoalDeep font-extrabold text-xs cursor-pointer">
+                    সব চালু করুন
+                </button>
+                <button id="closeAlarmBottomBtn" type="button"
+                    class="flex-1 py-2.5 rounded-xl border border-goldWarm/50 hover:bg-white/10 text-white font-bold text-xs cursor-pointer">
+                    সংরক্ষণ ও বন্ধ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Alarm Ringing Banner -->
+    <div id="alarmRingingModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="gold-hero-card text-charcoalDeep w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 border-white">
+            <div class="w-16 h-16 mx-auto rounded-full bg-charcoalMain text-goldLight flex items-center justify-center text-3xl mb-3 animate-bounce">
+                ⏰
+            </div>
+            <span class="px-3 py-1 rounded-full bg-charcoalMain text-goldLight text-xs font-bold">সময় রিমাইন্ডার</span>
+            <h3 id="ringingAlarmTitle" class="text-2xl font-extrabold mt-2">ফজর নামাজের সময় হয়েছে</h3>
+            <p id="ringingAlarmSub" class="text-sm font-semibold mt-1 opacity-90">ঢাকা বিভাগ • ০৫:১২ AM</p>
+            <button id="dismissAlarmBtn" type="button"
+                class="w-full mt-5 py-3 rounded-2xl bg-charcoalMain hover:bg-charcoalDeep text-goldLight font-extrabold text-sm shadow-lg cursor-pointer">
+                এলার্ম বন্ধ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="max-w-4xl mx-auto px-4 pt-3 space-y-5">
+
+        <!-- INTERACTIVE READING & SYLLABLE STUDIO TOOLBAR -->
+        <section aria-label="তিলাওয়াত ও সিলেবল সেটিংস" class="bg-white dark:bg-darkCard rounded-3xl p-4 shadow-sm border border-stone-200/80 dark:border-darkBorder space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-charcoalMain text-goldLight flex items-center justify-center font-bold text-sm shadow-xs">
+                        أب
+                    </span>
+                    <div>
+                        <h2 class="text-sm font-bold text-charcoalDeep dark:text-white">নির্ভুল সিলেবল পাঠ ও অডিও স্টুডিও</h2>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400">যেকোনো সিলেবল বা শব্দে ট্যাপ করলে আলাদাভাবে উচ্চারণ শোনা যাবে</p>
+                    </div>
+                </div>
+
+                <!-- Font Size Controls -->
+                <div class="flex items-center gap-1 bg-ivory dark:bg-darkBg p-1 rounded-xl border border-stone-200 dark:border-darkBorder">
+                    <button id="fontDecBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-darkCard cursor-pointer">A-</button>
+                    <span id="fontSizeLabel" class="text-[11px] font-bold text-stone-500 dark:text-stone-400 px-1.5">১০০%</span>
+                    <button id="fontIncBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-darkCard cursor-pointer">A+</button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="toggleSyllableBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer shadow-2xs">
+                    <span class="w-2 h-2 rounded-full"></span>
+                    <span>🧩 সিলেবল ভাগ করে পড়ুন (আরবি + বাংলা)</span>
+                </button>
+
+                <button id="togglePronunciationBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">
+                    <span class="w-2 h-2 rounded-full"></span>
+                    <span>বাংলা উচ্চারণ</span>
+                </button>
+
+                <button id="toggleMeaningBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">
+                    <span class="w-2 h-2 rounded-full"></span>
+                    <span>বাংলা অর্থ</span>
+                </button>
+
+                <button id="toggleSpeedBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-[#FBF6EC] dark:bg-amber-950/30 text-[#8A6324] dark:text-goldLight border-goldWarm/50 cursor-pointer">
+                    <span>🔊 গতি:</span>
+                    <strong id="audioSpeedText">ধীর (০.৭৫x)</strong>
+                </button>
+
+                <!-- Voice Selection Dropdown -->
+                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border bg-ivory dark:bg-darkBg text-charcoalDeep dark:text-slate-200 border-stone-300 dark:border-darkBorder">
+                    <span>🎙️ ক্বারী / ভয়েস:</span>
+                    <select id="voiceSelectDropdown" aria-label="ক্বারী বা ভয়েস নির্বাচন করুন"
+                        class="bg-transparent font-bold text-[#8A6324] dark:text-goldLight focus:outline-none max-w-[195px] sm:max-w-[230px] truncate cursor-pointer">
+                        <option value="qari_alafasy">শায়খ মিশারী আল-আফাসী</option>
+                    </select>
+                </div>
+
+                <!-- Voice Test Button -->
+                <button id="testVoiceApiBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border bg-charcoalMain hover:bg-charcoalDeep text-goldLight border-goldWarm/50 transition cursor-pointer tap-pop">
+                    <span id="voiceApiStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="testVoiceApiBtnText">🎧 ভয়েস টেস্ট</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 1: 5 WAQT POST-PRAYER DUAS ==================== -->
+        <section id="tab-waqt" class="space-y-4">
+            <div class="bg-white dark:bg-darkCard p-4 rounded-3xl shadow-sm border border-stone-200/80 dark:border-darkBorder">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#8A6324] dark:text-goldLight">ওয়াক্ত নির্বাচন করুন</span>
+                    <button id="resetWaqtProgressBtn" type="button"
+                        class="text-xs font-bold px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 transition cursor-pointer">
+                        এই ওয়াক্ত রিসেট
+                    </button>
+                </div>
+
+                <div id="waqtSelectorGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+                <div class="mt-4 pt-3 border-t border-stone-100 dark:border-darkBorder space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 id="currentWaqtTitle" class="text-base font-bold text-charcoalDeep dark:text-white">ফজর নামাজের পরের দোয়া</h3>
+                        <div class="flex items-center gap-2">
+                            <button id="toggleSpecialOnlyBtn" type="button"
+                                class="hidden px-3 py-1 rounded-full text-xs font-extrabold border transition cursor-pointer tap-pop">
+                                ✨ শুধু বিশেষ আমল দেখুন
+                            </button>
+                            <span id="waqtProgressBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#F7EEDB] dark:bg-charcoalMain text-[#7D581D] dark:text-goldLight">
+                                ০ / ১১ সম্পন্ন
+                            </span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+                        <div id="waqtProgressFill" class="h-full bg-gradient-to-r from-charcoalMain to-goldWarm rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="waqtDuasContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== TAB 2: INTERACTIVE DIGITAL TASBIH ==================== -->
+        <section id="tab-tasbih" class="hidden space-y-5">
+            <div class="bg-white dark:bg-darkCard rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80 dark:border-darkBorder">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-charcoalDeep dark:text-white">ডিজিটাল তসবিহ কাউন্টার</h2>
+                        <p class="text-xs text-stone-500 dark:text-stone-400">জিকির বা দৈনন্দিন দোয়া নির্বাচন করে নিচের বৃত্তে ট্যাপ করুন</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-stone-500 dark:text-stone-400">লক্ষ্য:</span>
+                        <select id="tasbihTargetSelect"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ivory dark:bg-darkBg border border-stone-300 dark:border-darkBorder text-charcoalDeep dark:text-slate-100 focus:outline-none">
+                            <option value="33">৩৩ বার</option>
+                            <option value="34">৩৪ বার</option>
+                            <option value="100" selected>১০০ বার</option>
+                            <option value="500">৫০০ বার</option>
+                            <option value="1000">১০০০ বার</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-[#8A6324] dark:text-goldLight">জিকির বা দৈনন্দিন দোয়া নির্বাচন করুন:</span>
+                        <select id="tasbihAllDuasSelect" aria-label="সব দোয়া থেকে নির্বাচন"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ivory dark:bg-darkBg border border-stone-300 dark:border-darkBorder text-charcoalDeep dark:text-slate-100 max-w-[210px] sm:max-w-xs truncate focus:outline-none">
+                        </select>
+                    </div>
+                    <div id="zikrPresetGrid" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                </div>
+
+                <div id="tasbihZikrBox" class="bg-[#FBF7EE] dark:bg-charcoalDeep/60 border border-goldWarm/40 rounded-2xl p-4 text-center mb-6"></div>
+
+                <div class="flex flex-col items-center justify-center my-4 relative">
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="transparent" class="text-stone-200 dark:text-stone-800"/>
+                            <circle id="tasbihRingCircle" cx="60" cy="60" r="52" stroke="#DFB977" stroke-width="8" stroke-linecap="round" fill="transparent"
+                                stroke-dasharray="326.72" stroke-dashoffset="326.72" class="transition-all duration-200"/>
+                        </svg>
+
+                        <button id="bigTasbihTapBtn" type="button"
+                            class="absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-charcoalMain to-charcoalDeep hover:from-[#433F48] hover:to-charcoalDeep text-white border-2 border-goldWarm/50 shadow-xl shadow-black/25 flex flex-col items-center justify-center transition cursor-pointer tap-pop select-none">
+                            <span id="bigTasbihCount" class="text-5xl sm:text-6xl font-extrabold tracking-tight text-goldLight">০</span>
+                            <span id="bigTasbihTargetLabel" class="text-xs font-semibold text-stone-200 mt-1">লক্ষ্য: ১০০</span>
+                            <span class="mt-2 px-3 py-0.5 rounded-full bg-goldWarm text-charcoalDeep text-[11px] font-bold">ট্যাপ করুন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button id="tasbihDecrementBtn" type="button"
+                        class="px-4 py-2.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 transition cursor-pointer">
+                        - ১ কমান
+                    </button>
+                    <button id="tasbihResetBtn" type="button"
+                        class="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 transition cursor-pointer">
+                        শূন্য করুন (Reset)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: DAILY ESSENTIAL MASNUN DUAS ==================== -->
+        <section id="tab-daily" class="hidden space-y-4">
+            <div class="bg-white dark:bg-darkCard p-4 rounded-3xl shadow-sm border border-stone-200/80 dark:border-darkBorder space-y-3">
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="dailySearchInput" type="search" autocomplete="off"
+                            placeholder="সমস্যা, পরিস্থিতি, সিলেবল, উচ্চারণ বা অর্থ দিয়ে খুঁজুন (যেমন: ঘুম, সফর, ঋণ, মা-বাবা, রোগ)..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 dark:border-darkBorder bg-ivory dark:bg-darkBg text-charcoalDeep dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                    </div>
+                    <button id="clearDailySearchBtn" type="button"
+                        class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-charcoalMain hover:bg-charcoalDeep text-goldLight transition cursor-pointer shrink-0">
+                        সব দেখুন
+                    </button>
+                </div>
+
+                <!-- Chapter / Category Select Dropdown + Count Badge -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+                    <div class="flex items-center gap-2 flex-1">
+                        <label for="dailyCategorySelect" class="text-xs font-bold text-[#8A6324] dark:text-goldLight shrink-0">
+                            📂 অধ্যায় নির্বাচন:
+                        </label>
+                        <select id="dailyCategorySelect" aria-label="দৈনন্দিন দোয়ার অধ্যায় নির্বাচন করুন"
+                            class="w-full sm:max-w-xs bg-ivory dark:bg-darkBg border border-stone-300 dark:border-darkBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-charcoalDeep dark:text-goldLight focus:outline-none focus:ring-2 focus:ring-goldWarm cursor-pointer">
+                        </select>
+                    </div>
+                    <span id="dailyDuaCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F7EEDB] dark:bg-charcoalDeep text-[#8A6324] dark:text-goldLight border border-goldWarm/40 self-start sm:self-auto">
+                        মোট দোয়া
+                    </span>
+                </div>
+
+                <!-- Category Pills -->
+                <div id="dailyCategoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <div id="dailyDuasContainer" class="space-y-4"></div>
+        </section>
+    </main>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-charcoalDeep text-goldLight border border-goldWarm/40 text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        বার্তা
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. BENGALI HELPERS & STORAGE
+        // =========================================================================
+        const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+        const BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+
+        function toBn(val) {
+            return String(val).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+        }
+
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (_) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (_) {}
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // =========================================================================
+        // 2. QARI & GUARANTEED ZERO-BLOCK VOICE ENGINE
+        // =========================================================================
+        const QARI_PROFILES = [
+            { id: 'qari_alafasy', name: 'শায়খ মিশারী রাশিদ আল-আফাসী (মধুর তিলাওয়াত)', cdnSlug: 'ar.alafasy', rateFactor: 0.96, pitch: 1.0 },
+            { id: 'qari_abdulbasit', name: 'শায়খ আব্দুল বাসিত আব্দুস সামাদ (তাজবীদ)', cdnSlug: 'ar.abdulbasitmurattal', rateFactor: 0.88, pitch: 0.96 },
+            { id: 'qari_husary', name: 'শায়খ মাহমুদ খলিল আল-হুসারী (উস্তাদ লয়)', cdnSlug: 'ar.husary', rateFactor: 0.84, pitch: 0.94 },
+            { id: 'qari_minshawi', name: 'শায়খ সিদ্দিক আল-মিনশাভী (আবেগপূর্ণ কণ্ঠ)', cdnSlug: 'ar.minshawi', rateFactor: 0.90, pitch: 0.98 },
+            { id: 'qari_maher', name: 'শায়খ মাহের আল-মুয়াইকিলি (হারাম শরীফ)', cdnSlug: 'ar.mahermuaiqly', rateFactor: 1.02, pitch: 1.02 },
+            { id: 'qari_bd_ustad', name: 'বাংলাদেশী হুজুর / উস্তাদ মশক কণ্ঠ (ধীর লয়)', cdnSlug: 'ar.husarymujawwad', rateFactor: 0.80, pitch: 0.92 }
+        ];
+
+        const DUA_GLOBAL_AYAHS = {
+            ayatul_kursi: [262],
+            three_quls_prayer: [6222, 6223, 6224, 6225, 6226, 6227, 6228, 6229, 6230, 6231, 6232, 6233, 6234, 6235, 6236],
+            isha_surah_mulk_note: [292, 293],
+            d_parents: [2053],
+            d_rabbana_atina: [208],
+            d_travel: [4338, 4339],
+            d_stress: [2570],
+            d_knowledge_exam: [2462, 2373, 2374, 2375, 2376],
+            d_family_spouse: [2929],
+            __voice_test__: [1]
+        };
+
+        let activeAudioPlayer = null;
+        let cachedVoices = [];
+
+        function loadSystemVoices() {
+            if (!('speechSynthesis' in window)) return [];
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+            return cachedVoices;
+        }
+        if ('speechSynthesis' in window) {
+            loadSystemVoices();
+            window.speechSynthesis.onvoiceschanged = loadSystemVoices;
+        }
+
+        function getSelectedQariProfile() {
+            return QARI_PROFILES.find(q => q.id === state.selectedVoiceURI) || QARI_PROFILES[0];
+        }
+
+        function populateVoiceSelector() {
+            const select = document.getElementById('voiceSelectDropdown');
+            if (!select) return;
+            const sysVoices = loadSystemVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+            let html = `<optgroup label="প্রখ্যাত ক্বারী ও হুজুর কণ্ঠ">`;
+            QARI_PROFILES.forEach(q => {
+                html += `<option value="${q.id}" ${state.selectedVoiceURI === q.id ? 'selected' : ''}>${q.name}</option>`;
+            });
+            html += `</optgroup>`;
+            if (sysVoices.length > 0) {
+                html += `<optgroup label="ডিভাইস আরবি ভয়েস">`;
+                sysVoices.forEach(v => {
+                    const val = `sys::${v.voiceURI}`;
+                    html += `<option value="${escapeHtml(val)}" ${state.selectedVoiceURI === val ? 'selected' : ''}>${escapeHtml(v.name)}</option>`;
+                });
+                html += `</optgroup>`;
+            }
+            select.innerHTML = html;
+        }
+
+        function updateVoiceStatusBadge(status, label) {
+            const dot = document.getElementById('voiceApiStatusDot');
+            const txt = document.getElementById('testVoiceApiBtnText');
+            if (!dot || !txt) return;
+            if (status === 'playing') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-ping';
+                txt.textContent = `🔊 ${label}`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                txt.textContent = `🎧 ${label}`;
+            }
+        }
+
+        function stopAudio() {
+            if (activeAudioPlayer) {
+                try {
+                    activeAudioPlayer.pause();
+                    activeAudioPlayer.src = '';
+                } catch (_) {}
+                activeAudioPlayer = null;
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+            }
+            state.playingId = null;
+            state.activeSyllableKey = null;
+            document.querySelectorAll('.syllable-chip.active-chip').forEach(el => el.classList.remove('active-chip'));
+            updateVoiceStatusBadge('ready', 'ভয়েস টেস্ট');
+            renderWaqtSection();
+            renderDailySection();
+            renderTasbihZikrBox();
+        }
+
+        function playWebAudioChime(freq = 528, duration = 0.35) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.09, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (_) {}
+        }
+
+        function playSpeechFallback(arabicText, banglaHint, rate, qariProfile) {
+            if (!('speechSynthesis' in window)) {
+                playWebAudioChime();
+                showToast(`উচ্চারণ: ${banglaHint || arabicText}`);
+                stopAudio();
+                return;
+            }
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+
+            const voices = loadSystemVoices();
+            const cleanAr = String(arabicText || '').replace(/[۝۞]/g, ' ').replace(/\s+/g, ' ').trim();
+            const utter = new SpeechSynthesisUtterance();
+
+            if (state.selectedVoiceURI.startsWith('sys::')) {
+                const uri = state.selectedVoiceURI.slice(5);
+                const chosen = voices.find(v => v.voiceURI === uri);
+                if (chosen) {
+                    utter.voice = chosen;
+                    utter.lang = chosen.lang;
+                    utter.text = cleanAr;
+                }
+            }
+
+            if (!utter.text) {
+                const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+                const bnVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('bn'));
+                if (arVoice) {
+                    utter.voice = arVoice;
+                    utter.lang = arVoice.lang;
+                    utter.text = cleanAr;
+                } else if (bnVoice && banglaHint) {
+                    utter.voice = bnVoice;
+                    utter.lang = bnVoice.lang;
+                    utter.text = banglaHint;
+                } else {
+                    utter.lang = 'en-US';
+                    utter.text = banglaHint || cleanAr;
+                }
+            }
+
+            utter.rate = Math.max(0.55, Math.min(1.25, rate * (qariProfile?.rateFactor || 1.0)));
+            utter.pitch = qariProfile?.pitch || 1.0;
+            utter.volume = 1.0;
+
+            updateVoiceStatusBadge('playing', 'উচ্চারণ চলছে...');
+            utter.onend = () => stopAudio();
+            utter.onerror = () => {
+                playWebAudioChime();
+                showToast(`উচ্চারণ: ${banglaHint || cleanAr}`);
+                stopAudio();
+            };
+
+            try {
+                window.speechSynthesis.resume();
+                window.speechSynthesis.speak(utter);
+            } catch (_) {
+                playWebAudioChime();
+                stopAudio();
+            }
+        }
+
+        function playQuranAyahList(ayahList, qariProfile, rate, banglaHint, idx = 0) {
+            if (idx >= ayahList.length) {
+                stopAudio();
+                return;
+            }
+            const slug = qariProfile?.cdnSlug || 'ar.alafasy';
+            const url = `https://cdn.islamic.network/quran/audio/128/${slug}/${ayahList[idx]}.mp3`;
+            const audio = new Audio(url);
+            audio.crossOrigin = 'anonymous';
+            audio.playbackRate = Math.max(0.7, Math.min(1.25, rate));
+            activeAudioPlayer = audio;
+            updateVoiceStatusBadge('playing', 'ক্বারী তিলাওয়াত...');
+
+            audio.onended = () => {
+                if (activeAudioPlayer === audio) {
+                    playQuranAyahList(ayahList, qariProfile, rate, banglaHint, idx + 1);
+                }
+            };
+            audio.onerror = () => {
+                playSpeechFallback('', banglaHint, rate, qariProfile);
+            };
+            audio.play().catch(() => {
+                playSpeechFallback('', banglaHint, rate, qariProfile);
+            });
+        }
+
+        function speakArabicSnippet(id, arabicText, syllableKey = null, banglaHint = '') {
+            const wasSame = (state.playingId === id && state.activeSyllableKey === syllableKey);
+            stopAudio();
+            if (wasSame) return;
+
+            state.playingId = id;
+            state.activeSyllableKey = syllableKey;
+            renderWaqtSection();
+            renderDailySection();
+            renderTasbihZikrBox();
+
+            const qari = getSelectedQariProfile();
+            const rate = state.slowAudio ? 0.78 : 1.0;
+            const ayahList = DUA_GLOBAL_AYAHS[id];
+
+            if (ayahList && syllableKey === null) {
+                playQuranAyahList(ayahList, qari, rate, banglaHint || arabicText, 0);
+            } else {
+                playSpeechFallback(arabicText, banglaHint, rate, qari);
+            }
+        }
+
+        // =========================================================================
+        // 3. BANGLADESH 8 DIVISIONS & HANAFI PERPETUAL PRAYER TIME ENGINE
+        // =========================================================================
+        const BD_DIVISIONS = [
+            { id: 'dhaka', name: 'ঢাকা বিভাগ', lat: 23.8103, lng: 90.4125 },
+            { id: 'chattogram', name: 'চট্টগ্রাম বিভাগ', lat: 22.3569, lng: 91.7832 },
+            { id: 'rajshahi', name: 'রাজশাহী বিভাগ', lat: 24.3745, lng: 88.6042 },
+            { id: 'khulna', name: 'খুলনা বিভাগ', lat: 22.8456, lng: 89.5403 },
+            { id: 'barishal', name: 'বরিশাল বিভাগ', lat: 22.7010, lng: 90.3535 },
+            { id: 'sylhet', name: 'সিলেট বিভাগ', lat: 24.8949, lng: 91.8687 },
+            { id: 'rangpur', name: 'রংপুর বিভাগ', lat: 25.7439, lng: 89.2752 },
+            { id: 'mymensingh', name: 'ময়মনসিংহ বিভাগ', lat: 24.7471, lng: 90.4203 }
+        ];
+
+        function degToRad(d) { return (d * Math.PI) / 180; }
+        function radToDeg(r) { return (r * 180) / Math.PI; }
+
+        function computeQiblaBearing(lat, lng) {
+            const kaabaLat = degToRad(21.4225);
+            const kaabaLng = degToRad(39.8262);
+            const uLat = degToRad(lat);
+            const uLng = degToRad(lng);
+            const dLng = kaabaLng - uLng;
+            const y = Math.sin(dLng);
+            const x = Math.cos(uLat) * Math.tan(kaabaLat) - Math.sin(uLat) * Math.cos(dLng);
+            return (radToDeg(Math.atan2(y, x)) + 360) % 360;
+        }
+
+        // Astronomical Prayer Calculation (Bangladesh Islamic Foundation / Sunni-Hanafi: 18 deg Fajr/Isha, Hanafi Asr shadow = 2)
+        function calculateHanafiPrayerTimes(dateObj, lat, lng) {
+            const tz = 6.0; // Bangladesh Standard Time UTC+6
+            const year = dateObj.getFullYear();
+            const month = dateObj.getMonth() + 1;
+            const day = dateObj.getDate();
+
+            const a = Math.floor((14 - month) / 12);
+            const y = year + 4800 - a;
+            const m = month + 12 * a - 3;
+            const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+            const d = jd - 2451545.0;
+
+            const g = degToRad((357.529 + 0.98560028 * d) % 360);
+            const q = (280.459 + 0.98564736 * d) % 360;
+            const L = degToRad((q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360);
+            const e = degToRad(23.439 - 0.00000036 * d);
+            const decl = Math.asin(Math.sin(e) * Math.sin(L));
+            const ra = radToDeg(Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L))) / 15;
+            const eqt = q / 15 - ((ra + 24) % 24);
+
+            const transit = 12 + tz - lng / 15 - eqt;
+            const latRad = degToRad(lat);
+
+            function sunAngleTime(angleDeg) {
+                const cosVal = (-Math.sin(degToRad(angleDeg)) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+                const clamped = Math.max(-1, Math.min(1, cosVal));
+                return radToDeg(Math.acos(clamped)) / 15;
+            }
+
+            const fajrOffset = sunAngleTime(18.0);
+            const sunriseOffset = sunAngleTime(0.833);
+            const asrShadowAngle = -radToDeg(Math.atan(1 / (2 + Math.tan(Math.abs(latRad - decl)))));
+            const asrOffset = sunAngleTime(asrShadowAngle);
+
+            const fajrDec = transit - fajrOffset;
+            const sunriseDec = transit - sunriseOffset;
+            const dhuhrDec = transit + 2 / 60; // 2 min ihtiyat after zawal
+            const asrDec = transit + asrOffset;
+            const maghribDec = transit + sunriseOffset + 2 / 60;
+            const ishaDec = transit + fajrOffset;
+            const sehriEndDec = fajrDec - 3 / 60;
+
+            function decToMins(dec) {
+                return Math.round(((dec + 24) % 24) * 60);
+            }
+
+            return {
+                sehriEnd: decToMins(sehriEndDec),
+                fajr: decToMins(fajrDec),
+                sunrise: decToMins(sunriseDec),
+                ishraq: decToMins(sunriseDec) + 15,
+                dhuhr: decToMins(dhuhrDec),
+                zawalStart: decToMins(transit) - 5,
+                asr: decToMins(asrDec),
+                maghrib: decToMins(maghribDec),
+                isha: decToMins(ishaDec)
+            };
+        }
+
+        function formatMinsToBn12h(totalMins) {
+            const mNorm = ((totalMins % 1440) + 1440) % 1440;
+            let h = Math.floor(mNorm / 60);
+            const m = mNorm % 60;
+            const period = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            const hh = h < 10 ? '0' + h : String(h);
+            const mm = m < 10 ? '0' + m : String(m);
+            return `${toBn(hh)}:${toBn(mm)} ${period}`;
+        }
+
+        // =========================================================================
+        // 4. COMPLETE POST-PRAYER & DAILY DUAS DATASET (WITH SYLLABLES & SPECIAL FLAGS)
+        // =========================================================================
+        const WAQT_META = [
+            { id: 'fajr', name: 'ফজর', icon: '🌅', subtitle: 'ফজর নামাজের পরের সুন্নাহ ও বিশেষ আমল' },
+            { id: 'dhuhr', name: 'যোহর', icon: '☀️', subtitle: 'যোহর নামাজের পরের সুন্নাহ ও বিশেষ আমল' },
+            { id: 'asr', name: 'আসর', icon: '🌤️', subtitle: 'আসর নামাজের পরের সুন্নাহ ও বিশেষ আমল' },
+            { id: 'maghrib', name: 'মাগরিব', icon: '🌇', subtitle: 'মাগরিব নামাজের পরের সুন্নাহ ও বিশেষ আমল' },
+            { id: 'isha', name: 'এশা', icon: '🌙', subtitle: 'এশা নামাজের পরের সুন্নাহ ও বিশেষ আমল' }
+        ];
+
+        const COMMON_POST_PRAYER_DUAS = [
+            {
+                id: 'istighfar_3',
+                title: 'সালাম ফিরানোর পর ৩ বার ইস্তিগফার',
+                target: 3,
+                isSpecial: false,
+                arabic: 'أَسْتَغْفِرُ اللَّهَ ، أَسْتَغْفِرُ اللَّهَ ، أَسْتَغْفِرُ اللَّهَ',
+                pronunciation: 'আস্তাগফিরুল্লাহ, আস্তাগফিরুল্লাহ, আস্তাগফিরুল্লাহ।',
+                meaning: 'আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি (৩ বার)।',
+                reference: 'সহীহ মুসলিম: ৫৯১',
+                syllables: [
+                    { ar: 'أَسْتَغْفِرُ', bn: 'আস-তাগ-ফিরু' },
+                    { ar: 'اللَّهَ', bn: 'আল্লাহা' }
+                ]
+            },
+            {
+                id: 'allahumma_antas_salam',
+                title: 'শান্তি ও বরকত প্রার্থনার দোয়া',
+                target: 1,
+                isSpecial: false,
+                arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',
+                pronunciation: 'আল্লাহুম্মা আনতাস সালামু ওয়া মিনকাস সালামু, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম।',
+                meaning: 'হে আল্লাহ! আপনিই শান্তিময় এবং আপনার পক্ষ থেকেই শান্তি আসে। হে মহিমাময় ও মহানুভব, আপনি অত্যন্ত বরকতময়।',
+                reference: 'সহীহ মুসলিম: ৫৯১',
+                syllables: [
+                    { ar: 'اللَّهُمَّ', bn: 'আল্লা-হুম্মা' },
+                    { ar: 'أَنْتَ السَّلَامُ', bn: 'আনতাস সালা-মু' },
+                    { ar: 'وَمِنْكَ السَّلَامُ', bn: 'ওয়া মিনকাস সালা-মু' },
+                    { ar: 'تَبَارَكْتَ', bn: 'তাবা-রাকতা' },
+                    { ar: 'يَا ذَا الْجَلَالِ', bn: 'ইয়া যাল জালা-লি' },
+                    { ar: 'وَالْإِكْرَامِ', bn: 'ওয়াল ইকরা-ম' }
+                ]
+            },
+            {
+                id: 'la_mania_lima',
+                title: 'তাওহীদ ও আল্লাহর একচ্ছত্র ক্ষমতার ঘোষণা',
+                target: 1,
+                isSpecial: false,
+                arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ',
+                pronunciation: 'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুওয়া আলা কুল্লি শাইয়িন ক্বাদীর। আল্লাহুম্মা লা মানিআ লিমা আ’ত্বাইতা ওয়া লা মু’ত্বিয়া লিমা মানা’তা ওয়া লা ইয়ানফাউ যাল জাদ্দি মিনকাল জাদ্দু।',
+                meaning: 'আল্লাহ ব্যতীত কোনো সত্য উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব ও প্রশংসা তাঁরই এবং তিনি সর্ববিষয়ে ক্ষমতাবান। হে আল্লাহ! আপনি যা দান করেন তা রোধ করার কেউ নেই, আর আপনি যা রোধ করেন তা দেওয়ার কেউ নেই।',
+                reference: 'সহীহ বুখারী: ৮৪৪, সহীহ মুসলিম: ৫৯৩',
+                syllables: [
+                    { ar: 'لَا إِلَهَ إِلَّا اللَّهُ', bn: 'লা ইলাহা ইল্লাল্লাহু' },
+                    { ar: 'وَحْدَهُ لَا شَرِيكَ لَهُ', bn: 'ওয়াহদাহু লা শারীকা লাহু' },
+                    { ar: 'اللَّهُمَّ لَا مَانِعَ', bn: 'আল্লাহুম্মা লা মানিআ' },
+                    { ar: 'لِمَا أَعْطَيْتَ', bn: 'লিমা আ’ত্বাইতা' },
+                    { ar: 'وَلَا مُعْطِيَ لِمَا مَنَعْتَ', bn: 'ওয়ালা মু’ত্বিয়া লিমা মানা’তা' }
+                ]
+            },
+            {
+                id: 'allahumma_ainni',
+                title: 'জিকির, শোকর ও উত্তম ইবাদতের তাওফিকের দোয়া',
+                target: 1,
+                isSpecial: false,
+                arabic: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+                pronunciation: 'আল্লাহুম্মা আ‘ইন্নী আলা যিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক।',
+                meaning: 'হে আল্লাহ! আপনার জিকির, আপনার কৃতজ্ঞতা এবং উত্তমরূপে আপনার ইবাদত করার ব্যাপারে আমাকে সাহায্য করুন।',
+                reference: 'সুনানে আবু দাউদ: ১৫২২',
+                syllables: [
+                    { ar: 'اللَّهُمَّ أَعِنِّي', bn: 'আল্লাহুম্মা আ‘ইন্নী' },
+                    { ar: 'عَلَى ذِكْرِكَ', bn: 'আলা যিকরিকা' },
+                    { ar: 'وَشُكْرِكَ', bn: 'ওয়া শুকরিকা' },
+                    { ar: 'وَحُسْنِ عِبَادَتِكَ', bn: 'ওয়া হুসনি ইবাদাতিক' }
+                ]
+            },
+            {
+                id: 'ayatul_kursi',
+                title: 'আয়াতুল কুরসি তিলাওয়াত (জান্নাতের পথ সুগমকারী)',
+                target: 1,
+                isSpecial: false,
+                arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+                pronunciation: 'আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়্যুল ক্বাইয়্যূম। লা তা’খুযুহু সিনাতুওঁ ওয়া লা নাওম। লাহু মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ্ব। মান যাল্লাযী ইয়াশফাউ ইনদাহু ইল্লা বিইযনিহ। ইয়া’লামু মা বাইনা আইদীহিম ওয়া মা খালফাহুম, ওয়া লা ইউহীতূনা বিশাইয়িম মিন ইলমিহী ইল্লা বিমা শাআ। ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ্ব, ওয়া লা ইয়াঊদুহু হিফযুহুমা ওয়া হুওয়াল আলিয়্যুল আযীম।',
+                meaning: 'আল্লাহ, তিনি ব্যতীত কোনো সত্য উপাস্য নেই; তিনি চিরঞ্জীব ও সর্বসত্তার ধারক। তাঁকে তন্দ্রা বা নিদ্রা স্পর্শ করে না...। যে ব্যক্তি প্রত্যেক ফরজ নামাজের পর আয়াতুল কুরসি পাঠ করে, মৃত্যু ব্যতীত জান্নাতে প্রবেশে তার আর কোনো বাধা থাকে না।',
+                reference: 'সূরা বাকারা: ২৫৫, সুনানে নাসাঈ কুবরা: ৯৯২৮',
+                syllables: [
+                    { ar: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ', bn: 'আল্লাহু লা ইলাহা ইল্লা হুওয়া' },
+                    { ar: 'الْحَيُّ الْقَيُّومُ', bn: 'আল-হাইয়্যুল ক্বাইয়্যূম' },
+                    { ar: 'لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ', bn: 'লা তা’খুযুহু সিনাতুওঁ ওয়ালা নাওম' },
+                    { ar: 'وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ', bn: 'ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ্ব' },
+                    { ar: 'وَهُوَ الْعَلِيُّ الْعَظِيمُ', bn: 'ওয়া হুওয়াল আলিয়্যুল আযীম' }
+                ]
+            },
+            {
+                id: 'subhanallah_33',
+                title: 'তাসবিহে ফাতেমী (১): সুবহানাল্লাহ (৩৩ বার)',
+                target: 33,
+                isSpecial: false,
+                arabic: 'سُبْحَانَ اللَّهِ',
+                pronunciation: 'সুবহানাল্লাহ।',
+                meaning: 'আল্লাহ অতি পবিত্র ও মহান।',
+                reference: 'সহীহ মুসলিম: ৫৯৭',
+                syllables: [
+                    { ar: 'سُبْحَانَ', bn: 'সুব-হা-না' },
+                    { ar: 'اللَّهِ', bn: 'আল্লা-হি' }
+                ]
+            },
+            {
+                id: 'alhamdulillah_33',
+                title: 'তাসবিহে ফাতেমী (২): আলহামদুলিল্লাহ (৩৩ বার)',
+                target: 33,
+                isSpecial: false,
+                arabic: 'الْحَمْدُ لِلَّهِ',
+                pronunciation: 'আলহামদুলিল্লাহ।',
+                meaning: 'সকল প্রশংসা কেবল আল্লাহরই জন্য।',
+                reference: 'সহীহ মুসলিম: ৫৯৭',
+                syllables: [
+                    { ar: 'الْحَمْدُ', bn: 'আল-হাম-দু' },
+                    { ar: 'لِلَّهِ', bn: 'লিল্লা-হি' }
+                ]
+            },
+            {
+                id: 'allahuakbar_34',
+                title: 'তাসবিহে ফাতেমী (৩): আল্লাহু আকবার (৩৪ বার)',
+                target: 34,
+                isSpecial: false,
+                arabic: 'اللَّهُ أَكْبَرُ',
+                pronunciation: 'আল্লাহু আকবার।',
+                meaning: 'আল্লাহ সর্বশ্রেষ্ঠ। (৩৩+৩৩+৩৪ = ১০০ তাসবিহ পূর্ণ হলে সাগরের ফেনা সমতুল্য গুনাহও মাফ হয়ে যায়)।',
+                reference: 'সহীহ মুসলিম: ৫৯৭',
+                syllables: [
+                    { ar: 'اللَّهُ', bn: 'আল্লা-হু' },
+                    { ar: 'أَكْبَرُ', bn: 'আক-বার' }
+                ]
+            }
+        ];
+
+        const WAQT_SPECIAL_DUAS = {
+            fajr: [
+                {
+                    id: 'fajr_hellfire_7',
+                    title: '✨ ফজর বিশেষ আমল (১): জাহান্নাম থেকে মুক্তির দোয়া (৭ বার)',
+                    target: 7,
+                    isSpecial: true,
+                    arabic: 'اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ',
+                    pronunciation: 'আল্লাহুম্মা আজিরনী মিনান নার।',
+                    meaning: 'হে আল্লাহ! আমাকে জাহান্নামের আগুন থেকে রক্ষা করুন। (ফজরের পর কারো সাথে কথা বলার আগে ৭ বার পড়লে ঐ দিনে মারা গেলে জাহান্নাম থেকে মুক্তি লেখা হয়)।',
+                    reference: 'সুনানে আবু দাউদ: ৫০৭৯',
+                    syllables: [
+                        { ar: 'اللَّهُمَّ', bn: 'আল্লা-হুম্মা' },
+                        { ar: 'أَجِرْنِي', bn: 'আজিরনী' },
+                        { ar: 'مِنَ النَّارِ', bn: 'মিনান-নার' }
+                    ]
+                },
+                {
+                    id: 'fajr_tawheed_10',
+                    title: '✨ ফজর বিশেষ আমল (২): হায়াত-মউত ও তাওহীদের বিশেষ জিকির (১০ বার)',
+                    target: 10,
+                    isSpecial: true,
+                    arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+                    pronunciation: 'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ইউহয়ী ওয়া ইউমীতু ওয়া হুওয়া আলা কুল্লি শাইয়িন ক্বাদীর।',
+                    meaning: 'আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব ও প্রশংসা তাঁরই; তিনিই জীবন দেন ও মৃত্যু দেন এবং তিনি সর্ববিষয়ে ক্ষমতাবান। (১০ বার পাঠ করলে ১০টি নেকি লেখা হয়, ১০টি গুনাহ মাফ হয় এবং শয়তান থেকে সারাদিন সুরক্ষা মেলে)।',
+                    reference: 'সুনানে তিরমিযী: ৩৪৭৪',
+                    syllables: [
+                        { ar: 'لَا إِلَهَ إِلَّا اللَّهُ', bn: 'লা ইলাহা ইল্লাল্লাহু' },
+                        { ar: 'وَحْدَهُ لَا شَرِيكَ لَهُ', bn: 'ওয়াহদাহু লা শারীকা লাহু' },
+                        { ar: 'يُحْيِي وَيُمِيتُ', bn: 'ইউহয়ী ওয়া ইউমীতু' },
+                        { ar: 'وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', bn: 'ওয়া হুওয়া আলা কুল্লি শাইয়িন ক্বাদীর' }
+                    ]
+                },
+                {
+                    id: 'fajr_ilm_rizq_amal',
+                    title: '✨ ফজর বিশেষ আমল (৩): উপকারী ইলম, হালাল রিজিক ও কবুল আমলের দোয়া',
+                    target: 1,
+                    isSpecial: true,
+                    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+                    pronunciation: 'আল্লাহুম্মা ইন্নী আসআলুকা ইলমান নাফিআ, ওয়া রিযক্বান ত্বাইয়্যিবা, ওয়া আমালাম মুতাক্বাব্বালা।',
+                    meaning: 'হে আল্লাহ! আমি আপনার নিকট উপকারী জ্ঞান, পবিত্র ও হালাল রিজিক এবং কবুলযোগ্য আমল প্রার্থনা করছি। (নবীজি ﷺ ফজরের সালাম ফিরানোর পর নিয়মিত এই দোয়া পড়তেন)।',
+                    reference: 'সুনানে ইবনে মাজাহ: ৯২৫',
+                    syllables: [
+                        { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ', bn: 'আল্লাহুম্মা ইন্নী আসআলুকা' },
+                        { ar: 'عِلْمًا نَافِعًا', bn: 'ইলমান না-ফিআ' },
+                        { ar: 'وَرِزْقًا طَيِّبًا', bn: 'ওয়া রিযক্বান ত্বাইয়্যিবা' },
+                        { ar: 'وَعَمَلًا مُتَقَبَّلًا', bn: 'ওয়া আমালাম মুতাক্বাব্বালা' }
+                    ]
+                }
+            ],
+            dhuhr: [
+                {
+                    id: 'dhuhr_refuge_dua',
+                    title: '✨ যোহর বিশেষ আমল: কাপুরুষতা, বার্ধক্য ও কবরের আজাব থেকে আশ্রয়ের দোয়া',
+                    target: 1,
+                    isSpecial: true,
+                    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ',
+                    pronunciation: 'আল্লাহুম্মা ইন্নী আঊযু বিকা মিনাল জুবনি, ওয়া আঊযু বিকা আন উরাদ্দা ইলা আরযালিল উমুরি, ওয়া আঊযু বিকা মিন ফিতনাতিদ দুনইয়া, ওয়া আঊযু বিকা মিন আযাবিল ক্বাবর।',
+                    meaning: 'হে আল্লাহ! আমি আপনার নিকট কাপুরুষতা থেকে আশ্রয় চাই, অসহায় বার্ধক্যে উপনীত হওয়া থেকে আশ্রয় চাই, দুনিয়ার ফিতনা থেকে আশ্রয় চাই এবং কবরের আজাব থেকে আশ্রয় চাই।',
+                    reference: 'সহীহ বুখারী: ২৮২২',
+                    syllables: [
+                        { ar: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ', bn: 'আল্লাহুম্মা ইন্নী আঊযু বিকা' },
+                        { ar: 'مِنَ الْجُبْنِ', bn: 'মিনাল জুবনি' },
+                        { ar: 'مِنْ فِتْنَةِ الدُّنْيَا', bn: 'মিন ফিতনাতিদ দুনইয়া' },
+                        { ar: 'وَمِنْ عَذَابِ الْقَبْرِ', bn: 'ওয়া মিন আযাবিল ক্বাবর' }
+                    ]
+                }
+            ],
+            asr: [
+                {
+                    id: 'asr_istighfar_sayyid',
+                    title: '✨ আসর বিশেষ আমল: গুনাহ মাফ ও সায়্যিদুল ইস্তিগফার',
+                    target: 1,
+                    isSpecial: true,
+                    arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+                    pronunciation: 'আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা খালাক্বতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া’দিকা মাসতাত্বা’তু, আঊযু বিকা মিন শাররি মা সানা’তু, আবূউ লাকা বিনি’মাতিকা আলাইয়্যা ওয়া আবূউ লাকা বিযাম্বী ফাগফিরলী ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।',
+                    meaning: 'হে আল্লাহ! আপনিই আমার প্রতিপালক, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা... আমাকে ক্ষমা করুন, কেননা আপনি ছাড়া গুনাহ ক্ষমাকারী আর কেউ নেই।',
+                    reference: 'সহীহ বুখারী: ৬৩০৬',
+                    syllables: [
+                        { ar: 'اللَّهُمَّ أَنْتَ رَبِّي', bn: 'আল্লাহুম্মা আনতা রাব্বী' },
+                        { ar: 'لَا إِلَهَ إِلَّا أَنْتَ', bn: 'লা ইলাহা ইল্লা আনতা' },
+                        { ar: 'فَاغْفِرْ لِي', bn: 'ফাগফিরলী' },
+                        { ar: 'لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', bn: 'লা ইয়াগফিরুয যুনূবা ইল্লা আনতা' }
+                    ]
+                }
+            ],
+            maghrib: [
+                {
+                    id: 'maghrib_hellfire_7',
+                    title: '✨ মাগরিব বিশেষ আমল (১): জাহান্নাম থেকে মুক্তির দোয়া (৭ বার)',
+                    target: 7,
+                    isSpecial: true,
+                    arabic: 'اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ',
+                    pronunciation: 'আল্লাহুম্মা আজিরনী মিনান নার।',
+                    meaning: 'হে আল্লাহ! আমাকে জাহান্নামের আগুন থেকে মুক্তি দিন। (মাগরিবের পর কথা বলার আগে ৭ বার পাঠ করলে ঐ রাতে মারা গেলে জাহান্নাম থেকে মুক্তি লেখা হয়)।',
+                    reference: 'সুনানে আবু দাউদ: ৫০৭৯',
+                    syllables: [
+                        { ar: 'اللَّهُمَّ', bn: 'আল্লা-হুম্মা' },
+                        { ar: 'أَجِرْنِي', bn: 'আজিরনী' },
+                        { ar: 'مِنَ النَّارِ', bn: 'মিনান-নার' }
+                    ]
+                },
+                {
+                    id: 'maghrib_tawheed_10',
+                    title: '✨ মাগরিব বিশেষ আমল (২): রাতের নিরাপত্তার বিশেষ জিকির (১০ বার)',
+                    target: 10,
+                    isSpecial: true,
+                    arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+                    pronunciation: 'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ইউহয়ী ওয়া ইউমীতু ওয়া হুওয়া আলা কুল্লি শাইয়িন ক্বাদীর।',
+                    meaning: 'আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই...। (মাগরিবের পর ১০ বার পড়লে সারারাত শয়তান ও অনিষ্ট থেকে ফেরেশতারা পাহারা দেন)।',
+                    reference: 'সুনানে তিরমিযী: ৩৪৭৪',
+                    syllables: [
+                        { ar: 'لَا إِلَهَ إِلَّا اللَّهُ', bn: 'লা ইলাহা ইল্লাল্লাহু' },
+                        { ar: 'وَحْدَهُ لَا شَرِيكَ لَهُ', bn: 'ওয়াহদাহু লা শারীকা লাহু' },
+                        { ar: 'يُحْيِي وَيُمِيتُ', bn: 'ইউহয়ী ওয়া ইউমীতু' },
+                        { ar: 'وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', bn: 'ওয়া হুওয়া আলা কুল্লি শাইয়িন ক্বাদীর' }
+                    ]
+                },
+                {
+                    id: 'maghrib_steadfast_heart',
+                    title: '✨ মাগরিব বিশেষ আমল (৩): দ্বীনের ওপর অন্তর অটল রাখার দোয়া',
+                    target: 3,
+                    isSpecial: true,
+                    arabic: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+                    pronunciation: 'ইয়া মুক্বাল্লিবাল ক্বুলূবি ছাব্বিত ক্বালবী আলা দীনিক।',
+                    meaning: 'হে অন্তরসমূহের পরিবর্তনকারী! আমার অন্তরকে আপনার দ্বীনের ওপর সুদৃঢ় রাখুন।',
+                    reference: 'সুনানে তিরমিযী: ৩৫২২',
+                    syllables: [
+                        { ar: 'يَا مُقَلِّبَ الْقُلُوبِ', bn: 'ইয়া মুক্বাল্লিবাল ক্বুলূবি' },
+                        { ar: 'ثَبِّتْ قَلْبِي', bn: 'ছাব্বিত ক্বালবী' },
+                        { ar: 'عَلَى دِينِكَ', bn: 'আলা দীনিক' }
+                    ]
+                }
+            ],
+            isha: [
+                {
+                    id: 'isha_surah_mulk_note',
+                    title: '✨ এশা বিশেষ আমল: সূরা বাকারার শেষ দুই আয়াত (রাতের নিরাপত্তার জন্য যথেষ্ট)',
+                    target: 1,
+                    isSpecial: true,
+                    arabic: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ',
+                    pronunciation: 'আমানার রাসূলু বিমা উনযিলা ইলাইহি মির রাব্বিহী ওয়াল মু’মিনূন। কুল্লুন আমানা বিল্লাহি ওয়া মালাইকাতিহী ওয়া কুতুবিহী ওয়া রুসুলিহ, লা নুফাররিক্বু বাইনা আহাদিম মির রুসুলিহ, ওয়া ক্বালূ সামি’না ওয়া আত্বা’না গুফরানাকা রাব্বানা ওয়া ইলাইকাল মাসীর।',
+                    meaning: 'রাসূল তাঁর প্রতিপালকের পক্ষ থেকে যা অবতীর্ণ হয়েছে তাতে ঈমান এনেছেন এবং মুমিনগণও... হে আমাদের প্রতিপালক! আমরা আপনার ক্ষমা প্রার্থনা করি এবং আপনার দিকেই প্রত্যাবর্তনস্থল। (রাতে এ দুই আয়াত পাঠ করলে সারারাত নিরাপত্তার জন্য যথেষ্ট হয়ে যায়)।',
+                    reference: 'সূরা বাকারা: ২৮৫-২৮৬, সহীহ বুখারী: ৫০০৯',
+                    syllables: [
+                        { ar: 'آمَنَ الرَّسُولُ', bn: 'আমানার রাসূলু' },
+                        { ar: 'وَالْمُؤْمِنُونَ', bn: 'ওয়াল মু’মিনূন' },
+                        { ar: 'سَمِعْنَا وَأَطَعْنَا', bn: 'সামি’না ওয়া আত্বা’না' },
+                        { ar: 'غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ', bn: 'গুফরানাকা রাব্বানা ওয়া ইলাইকাল মাসীর' }
+                    ]
+                }
+            ]
+        };
+
+        const THREE_QULS_CARD = {
+            id: 'three_quls_prayer',
+            title: 'তিন কুল (সূরা ইখলাস, সূরা ফালাক ও সূরা নাস)',
+            target: 3,
+            isSpecial: false,
+            arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+            pronunciation: 'ক্বুল হুওয়াল্লাহু আহাদ। আল্লাহুস সামাদ। লাম ইয়ালিদ ওয়া লাম ইঊলাদ। ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ। (এরপর সূরা ফালাক ও সূরা নাস পাঠ করুন; ফজর ও মাগরিবে ৩ বার করে এবং অন্য ওয়াক্তে ১ বার করে)।',
+            meaning: 'বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমতুল্য কেউ নেই।',
+            reference: 'সুনানে আবু দাউদ: ১৫২৩',
+            syllables: [
+                { ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ', bn: 'ক্বুল হুওয়াল্লাহু আহাদ' },
+                { ar: 'اللَّهُ الصَّمَدُ', bn: 'আল্লাহুস সামাদ' },
+                { ar: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', bn: 'লাম ইয়ালিদ ওয়া লাম ইঊলাদ' },
+                { ar: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', bn: 'ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ' }
+            ]
+        };
+
+        function getDuasForWaqt(waqtId) {
+            const specials = WAQT_SPECIAL_DUAS[waqtId] || [];
+            return [...specials, ...COMMON_POST_PRAYER_DUAS, THREE_QULS_CARD];
+        }
+
+        // Complete Daily Duas across 15 Chapters
+        const DAILY_DUAS = [
+            {
+                id: 'd_sleep_before',
+                category: 'ঘুম ও সকাল-সন্ধ্যা',
+                title: 'ঘুমানোর আগের মাসনূন দোয়া',
+                arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+                pronunciation: 'বিসমিকাল্লাহুম্মা আমূতু ওয়া আহইয়া।',
+                meaning: 'হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি (ঘুমাই) এবং আপনার নামেই জীবিত হই (জাগ্রত হই)।',
+                reference: 'সহীহ বুখারী: ৬৩২৪',
+                syllables: [
+                    { ar: 'بِاسْمِكَ اللَّهُمَّ', bn: 'বিসমিকাল্লা-হুম্মা' },
+                    { ar: 'أَمُوتُ', bn: 'আমূতু' },
+                    { ar: 'وَأَحْيَا', bn: 'ওয়া আহইয়া' }
+                ]
+            },
+            {
+                id: 'd_sleep_wake',
+                category: 'ঘুম ও সকাল-সন্ধ্যা',
+                title: 'ঘুম থেকে জাগার পরের দোয়া',
+                arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',
+                pronunciation: 'আলহামদুলিল্লাহিল্লাযী আহইয়ানা বা’দা মা আমাতানা ওয়া ইলাইহিন নুশূর।',
+                meaning: 'সমস্ত প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদেরকে মৃত্যুর (নিদ্রার) পর পুনরায় জীবিত করেছেন এবং তাঁরই দিকে আমাদের পুনরুত্থান।',
+                reference: 'সহীহ বুখারী: ৬৩১২',
+                syllables: [
+                    { ar: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا', bn: 'আলহামদুলিল্লাহিল্লাযী আহইয়ানা' },
+                    { ar: 'بَعْدَ مَا أَمَاتَنَا', bn: 'বা’দা মা আমাতানা' },
+                    { ar: 'وَإِلَيْهِ النُّشُورُ', bn: 'ওয়া ইলাইহিন নুশূর' }
+                ]
+            },
+            {
+                id: 'd_morning_evening_shield',
+                category: 'ঘুম ও সকাল-সন্ধ্যা',
+                title: 'সকাল-সন্ধ্যায় সব অনিষ্ট থেকে সুরক্ষার দোয়া (৩ বার)',
+                arabic: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+                pronunciation: 'বিসমিল্লাহিল্লাযী লা ইয়াদ্বুররু মাআসমিহী শাইউন ফিল আরদ্বি ওয়া লা ফিস সামাই ওয়া হুওয়াস সামীউল আলীম।',
+                meaning: 'সেই আল্লাহর নামে (শুরু করছি), যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না। তিনি সর্বশ্রোতা ও সর্বজ্ঞ।',
+                reference: 'সুনানে আবু দাউদ: ৫০৮৮',
+                syllables: [
+                    { ar: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ', bn: 'বিসমিল্লাহিল্লাযী লা ইয়াদ্বুররু' },
+                    { ar: 'مَعَ اسْمِهِ شَيْءٌ', bn: 'মাআসমিহী শাইউন' },
+                    { ar: 'وَهُوَ السَّمِيعُ الْعَلِيمُ', bn: 'ওয়া হুওয়াস সামীউল আলীম' }
+                ]
+            },
+            {
+                id: 'd_wudu_after',
+                category: 'ওযু ও মসজিদ',
+                title: 'ওযু শেষ করার পরের দোয়া',
+                arabic: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ',
+                pronunciation: 'আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহ। আল্লাহুম্মাজ‘আলনী মিনাত তাওয়াবীনা ওয়াজ‘আলনী মিনাল মুতাত্বাহহিরীন।',
+                meaning: 'আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মাদ ﷺ তাঁর বান্দা ও রাসূল। হে আল্লাহ! আমাকে তাওবাকারীদের ও পবিত্রতা অর্জনকারীদের অন্তর্ভুক্ত করুন।',
+                reference: 'সহীহ মুসলিম: ২৩৪, তিরমিযী: ৫৫',
+                syllables: [
+                    { ar: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ', bn: 'আশহাদু আল্লা ইলাহা ইল্লাল্লাহু' },
+                    { ar: 'وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', bn: 'ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহ' },
+                    { ar: 'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ', bn: 'আল্লাহুম্মাজ‘আলনী মিনাত তাওয়াবীন' }
+                ]
+            },
+            {
+                id: 'd_mosque_enter',
+                category: 'ওযু ও মসজিদ',
+                title: 'মসজিদে প্রবেশের দোয়া (ডান পা দিয়ে)',
+                arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+                pronunciation: 'আল্লাহুম্মাফতাহ লী আবওয়াবা রাহমাতিক।',
+                meaning: 'হে আল্লাহ! আমার জন্য আপনার রহমতের দরজাসমূহ খুলে দিন।',
+                reference: 'সহীহ মুসলিম: ৭১৩',
+                syllables: [
+                    { ar: 'اللَّهُمَّ افْتَحْ لِي', bn: 'আল্লাহুম্মাফতাহ লী' },
+                    { ar: 'أَبْوَابَ رَحْمَتِكَ', bn: 'আবওয়াবা রাহমাতিক' }
+                ]
+            },
+            {
+                id: 'd_mosque_exit',
+                category: 'ওযু ও মসজিদ',
+                title: 'মসজিদ থেকে বের হওয়ার দোয়া (বাম পা দিয়ে)',
+                arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',
+                pronunciation: 'আল্লাহুম্মা ইন্নী আসআলুকা মিন ফাদ্বলিক।',
+                meaning: 'হে আল্লাহ! আমি আপনার নিকট আপনার অনুগ্রহ প্রার্থনা করছি।',
+                reference: 'সহীহ মুসলিম: ৭১৩',
+                syllables: [
+                    { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ', bn: 'আল্লাহুম্মা ইন্নী আসআলুকা' },
+                    { ar: 'مِنْ فَضْلِكَ', bn: 'মিন ফাদ্বলিক' }
+                ]
+            },
+            {
+                id: 'd_adhan_after',
+                category: 'আযান ও ইকামত',
+                title: 'আযানের পরের দোয়া (শাফায়াত লাভের আমল)',
+                arabic: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',
+                pronunciation: 'আল্লাহুম্মা রাব্বা হাযিহিদ দা’ওয়াতিত তাম্মাতি ওয়াস সালাতিল ক্বাইমাতি আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদ্বীলাতা ওয়াব‘আছহু মাক্বামাম মাহমূদানিল্লাযী ওয়াআদতাহ।',
+                meaning: 'হে আল্লাহ! এই পরিপূর্ণ আহ্বান ও প্রতিষ্ঠিত সালাতের প্রতিপালক, মুহাম্মাদ ﷺ-কে ওয়াসীলা ও মর্যাদা দান করুন এবং তাঁকে প্রশংসিত স্থান মাকামে মাহমুদে অধিষ্ঠিত করুন।',
+                reference: 'সহীহ বুখারী: ৬১৪',
+                syllables: [
+                    { ar: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ', bn: 'আল্লাহুম্মা রাব্বা হাযিহিদ দা’ওয়াতিত তাম্মাহ' },
+                    { ar: 'آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ', bn: 'আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদ্বীলাহ' },
+                    { ar: 'وَابْعَثْهُ مَقَامًا مَحْمُودًا', bn: 'ওয়াব‘আছহু মাক্বামাম মাহমূদা' }
+                ]
+            },
+            {
+                id: 'd_food_start',
+                category: 'খাওয়া-দাওয়া',
+                title: 'খাবার শুরুর দোয়া',
+                arabic: 'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ',
+                pronunciation: 'বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ।',
+                meaning: 'আল্লাহর নামে এবং আল্লাহর বরকতের ওপর (খাওয়া শুরু করছি)।',
+                reference: 'মুসতাদরাক হাকিম: ৭০৭২',
+                syllables: [
+                    { ar: 'بِسْمِ اللَّهِ', bn: 'বিসমিল্লা-হি' },
+                    { ar: 'وَعَلَى بَرَكَةِ اللَّهِ', bn: 'ওয়া আলা বারাকাতিল্লাহ' }
+                ]
+            },
+            {
+                id: 'd_food_end',
+                category: 'খাওয়া-দাওয়া',
+                title: 'খাবার শেষ করার দোয়া',
+                arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',
+                pronunciation: 'আলহামদুলিল্লাহিল্লাযী আত্ব‘আমানা ওয়া সাক্বানা ওয়া জা‘আলানা মুসলিমীন।',
+                meaning: 'সকল প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদেরকে আহার করিয়েছেন, পান করিয়েছেন এবং আমাদেরকে মুসলমান বানিয়েছেন।',
+                reference: 'সুনানে আবু দাউদ: ৩৮৫০',
+                syllables: [
+                    { ar: 'الْحَمْدُ لِلَّهِ الَّذِي', bn: 'আলহামদুলিল্লাহিল্লাযী' },
+                    { ar: 'أَطْعَمَنَا وَسَقَانَا', bn: 'আত্ব‘আমানা ওয়া সাক্বানা' },
+                    { ar: 'وَجَعَلَنَا مُسْلِمِينَ', bn: 'ওয়া জা‘আলানা মুসলিমীন' }
+                ]
+            },
+            {
+                id: 'd_home_exit',
+                category: 'ঘর ও পোশাক',
+                title: 'ঘর থেকে বের হওয়ার দোয়া',
+                arabic: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+                pronunciation: 'বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহি ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।',
+                meaning: 'আল্লাহর নামে (বের হচ্ছি), আল্লাহর ওপরই ভরসা করলাম। আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।',
+                reference: 'সুনানে আবু দাউদ: ৫০৯৫',
+                syllables: [
+                    { ar: 'بِسْمِ اللَّهِ', bn: 'বিসমিল্লাহি' },
+                    { ar: 'تَوَكَّلْتُ عَلَى اللَّهِ', bn: 'তাওয়াক্কালতু আলাল্লাহি' },
+                    { ar: 'وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', bn: 'ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ' }
+                ]
+            },
+            {
+                id: 'd_home_enter',
+                category: 'ঘর ও পোশাক',
+                title: 'ঘরে প্রবেশের দোয়া',
+                arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا',
+                pronunciation: 'আল্লাহুম্মা ইন্নী আসআলুকা খাইরাল মাওলিজি ওয়া খাইরাল মাখরাজি, বিসমিল্লাহি ওয়ালাজনা ওয়া বিসমিল্লাহি খারাজনা ওয়া আলাল্লাহি রাব্বিনা তাওয়াক্কালনা।',
+                meaning: 'হে আল্লাহ! আমি আপনার নিকট প্রবেশের ও বের হওয়ার কল্যাণ প্রার্থনা করছি। আল্লাহর নামে আমরা প্রবেশ করলাম এবং আমাদের প্রতিপালক আল্লাহর ওপরই ভরসা করলাম।',
+                reference: 'সুনানে আবু দাউদ: ৫০৯৬',
+                syllables: [
+                    { ar: 'خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ', bn: 'খাইরাল মাওলিজি ওয়া খাইরাল মাখরাজি' },
+                    { ar: 'بِسْمِ اللَّهِ وَلَجْنَا', bn: 'বিসমিল্লাহি ওয়ালাজনা' },
+                    { ar: 'وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا', bn: 'ওয়া আলাল্লাহি রাব্বিনা তাওয়াক্কালনা' }
+                ]
+            },
+            {
+                id: 'd_sehri_iftar',
+                category: 'রমজান, সেহরি ও ইফতার',
+                title: 'ইফতার করার মাসনূন দোয়া',
+                arabic: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ',
+                pronunciation: 'যাহাবায যামাউ ওয়াবতাল্লাতিল উরূক্বু ওয়া ছাবাতাল আজরু ইনশাআল্লাহ।',
+                meaning: 'পিপাসা দূর হয়েছে, শিরা-উপশিরা সিক্ত হয়েছে এবং আল্লাহ চাহেন তো সওয়াব নির্ধারিত হয়ে গেছে।',
+                reference: 'সুনানে আবু দাউদ: ২৩৫৭',
+                syllables: [
+                    { ar: 'ذَهَبَ الظَّمَأُ', bn: 'যাহাবায যামাউ' },
+                    { ar: 'وَابْتَلَّتِ الْعُرُوقُ', bn: 'ওয়াবতাল্লাতিল উরূক্বু' },
+                    { ar: 'وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ', bn: 'ওয়া ছাবাতাল আজরু ইনশাআল্লাহ' }
+                ]
+            },
+            {
+                id: 'd_travel',
+                category: 'সফর ও নিরাপত্তা',
+                title: 'যানবাহনে আরোহণ ও সফরের দোয়া',
+                arabic: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ',
+                pronunciation: 'সুবহানাল্লাযী সাখখারা লানা হাযা ওয়া মা কুন্না লাহু মুক্বরিনীন, ওয়া ইন্না ইলা রাব্বিনা লামুনক্বালিবূন।',
+                meaning: 'পবিত্র মহান সেই সত্তা, যিনি একে আমাদের বশীভূত করে দিয়েছেন, অথচ আমরা একে বশীভূত করতে সক্ষম ছিলাম না। আর নিশ্চয়ই আমরা আমাদের প্রতিপালকের দিকেই প্রত্যাবর্তনকারী।',
+                reference: 'সূরা যুখরুফ: ১৩-১৪, সহীহ মুসলিম: ১৩৪২',
+                syllables: [
+                    { ar: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا', bn: 'সুবহানাল্লাযী সাখখারা লানা হাযা' },
+                    { ar: 'وَمَا كُنَّا لَهُ مُقْرِنِينَ', bn: 'ওয়া মা কুন্না লাহু মুক্বরিনীন' },
+                    { ar: 'وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ', bn: 'ওয়া ইন্না ইলা রাব্বিনা লামুনক্বালিবূন' }
+                ]
+            },
+            {
+                id: 'd_parents',
+                category: 'পরিবার ও মা-বাবা',
+                title: 'মা-বাবার জন্য রহমত ও ক্ষমার দোয়া',
+                arabic: 'رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+                pronunciation: 'রাব্বির হামহুমা কামা রাব্বাইয়ানী সাগীরা।',
+                meaning: 'হে আমার প্রতিপালক! তাদের উভয়ের প্রতি দয়া করুন, যেভাবে তাঁরা শৈশবে আমাকে লালন-পালন করেছিলেন।',
+                reference: 'সূরা বনী ইসরাঈল: ২৪',
+                syllables: [
+                    { ar: 'رَّبِّ ارْحَمْهُمَا', bn: 'রাব্বির-হামহুমা' },
+                    { ar: 'كَمَا رَبَّيَانِي', bn: 'কামা রাব্বাইয়ানী' },
+                    { ar: 'صَغِيرًا', bn: 'সাগীরা' }
+                ]
+            },
+            {
+                id: 'd_family_spouse',
+                category: 'পরিবার ও মা-বাবা',
+                title: 'নেককার স্ত্রী ও সন্তান লাভের দোয়া',
+                arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
+                pronunciation: 'রাব্বানা হাব লানা মিন আযওয়াজিনা ওয়া যুররিয়্যাতিনা ক্বুররাতা আ’ইউনিওঁ ওয়াজ‘আলনা লিলমুত্তাক্বীনা ইমামা।',
+                meaning: 'হে আমাদের প্রতিপালক! আমাদের স্ত্রী ও সন্তানদের পক্ষ থেকে আমাদের জন্য চোখ শীতলকারী দান করুন এবং আমাদেরকে মুত্তাকীদের আদর্শ বানান।',
+                reference: 'সূরা ফুরকান: ৭৪',
+                syllables: [
+                    { ar: 'رَبَّنَا هَبْ لَنَا', bn: 'রাব্বানা হাব লানা' },
+                    { ar: 'مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا', bn: 'মিন আযওয়াজিনা ওয়া যুররিয়্যাতিনা' },
+                    { ar: 'قُرَّةَ أَعْيُنٍ', bn: 'ক্বুররাতা আ’ইউন' }
+                ]
+            },
+            {
+                id: 'd_debt',
+                category: 'ঋণমুক্তি ও রিজিক',
+                title: 'ঋণমুক্তি ও হালাল রিজিকের বিশেষ দোয়া',
+                arabic: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
+                pronunciation: 'আল্লাহুম্মাকফিনী বিহালালিকা আন হারামিকা ওয়া আগনিনী বিফাদ্বলিকা আম্মান সিওয়াক।',
+                meaning: 'হে আল্লাহ! আপনার হালাল রিজিক দ্বারা আমাকে হারাম থেকে যথেষ্ট করুন এবং আপনার অনুগ্রহে আপনি ছাড়া অন্য সকলের মুখাপেক্ষিতা থেকে আমাকে অমুখাপেক্ষী করুন।',
+                reference: 'সুনানে তিরমিযী: ৩৫৬৩',
+                syllables: [
+                    { ar: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ', bn: 'আল্লাহুম্মাকফিনী বিহালালিকা' },
+                    { ar: 'عَنْ حَرَامِكَ', bn: 'আন হারামিকা' },
+                    { ar: 'وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ', bn: 'ওয়া আগনিনী বিফাদ্বলিকা আম্মান সিওয়াক' }
+                ]
+            },
+            {
+                id: 'd_stress',
+                category: 'বিপদ ও দুশ্চিন্তা মুক্তি',
+                title: 'কঠিন বিপদ ও দুশ্চিন্তা থেকে মুক্তির দোয়া (দোয়া ইউনুস)',
+                arabic: 'لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ',
+                pronunciation: 'লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন।',
+                meaning: 'আপনি ব্যতীত কোনো সত্য উপাস্য নেই; আপনি অতি পবিত্র ও মহান। নিশ্চয়ই আমি নিজের ওপর জুলুমকারীদের অন্তর্ভুক্ত ছিলাম।',
+                reference: 'সূরা আম্বিয়া: ৮৭',
+                syllables: [
+                    { ar: 'لَا إِلَٰهَ إِلَّا أَنتَ', bn: 'লা ইলাহা ইল্লা আনতা' },
+                    { ar: 'سُبْحَانَكَ', bn: 'সুবহানাকা' },
+                    { ar: 'إِنِّي كُنتُ مِنَ الظَّالِمِينَ', bn: 'ইন্নী কুনতু মিনায যালিমীন' }
+                ]
+            },
+            {
+                id: 'd_shifa',
+                category: 'রোগমুক্তি ও শিফা',
+                title: 'রোগমুক্তি ও সুস্থতা কামনার মাসনূন দোয়া',
+                arabic: 'اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا',
+                pronunciation: 'আল্লাহুম্মা রাব্বান নাসি আযহিবিল বা’সা ইশফি আনতাশ শাফী লা শিফাআ ইল্লা শিফাউকা শিফাআল লা ইউগাদিরু সাক্বামা।',
+                meaning: 'হে আল্লাহ, মানুষের প্রতিপালক! কষ্ট দূর করে দিন এবং আরোগ্য দান করুন। আপনিই একমাত্র আরোগ্যদানকারী, এমন আরোগ্য দিন যা কোনো রোগ অবশিষ্ট রাখে না।',
+                reference: 'সহীহ বুখারী: ৫৬৭৫',
+                syllables: [
+                    { ar: 'اللَّهُمَّ رَبَّ النَّاسِ', bn: 'আল্লাহুম্মা রাব্বান নাসি' },
+                    { ar: 'أَذْهِبِ الْبَأْسَ', bn: 'আযহিবিল বা’সা' },
+                    { ar: 'اشْفِ أَنْتَ الشَّافِي', bn: 'ইশফি আনতাশ শাফী' },
+                    { ar: 'لَا شِفَاءَ إِلَّا شِفَاؤُكَ', bn: 'লা শিফাআ ইল্লা শিফাউকা' }
+                ]
+            },
+            {
+                id: 'd_knowledge_exam',
+                category: 'পরীক্ষা ও জ্ঞান বৃদ্ধি',
+                title: 'জ্ঞান বৃদ্ধি ও পরীক্ষায় সাফল্যের দোয়া',
+                arabic: 'رَّبِّ زِدْنِي عِلْمًا ۝ رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
+                pronunciation: 'রাব্বি যিদনী ইলমা। রাব্বিশরাহ লী সাদরী ওয়া ইয়াসসির লী আমরী।',
+                meaning: 'হে আমার প্রতিপালক! আমার জ্ঞান বৃদ্ধি করে দিন। হে আমার প্রতিপালক! আমার বক্ষ প্রশস্ত করে দিন এবং আমার কাজ সহজ করে দিন।',
+                reference: 'সূরা ত্বা-হা: ১১৪ ও ২৫-২৬',
+                syllables: [
+                    { ar: 'رَّبِّ زِدْنِي عِلْمًا', bn: 'রাব্বি যিদনী ইলমা' },
+                    { ar: 'رَبِّ اشْرَحْ لِي صَدْرِي', bn: 'রাব্বিশরাহ লী সাদরী' },
+                    { ar: 'وَيَسِّرْ لِي أَمْرِي', bn: 'ওয়া ইয়াসসির লী আমরী' }
+                ]
+            },
+            {
+                id: 'd_rabbana_atina',
+                category: 'কুরআনের শ্রেষ্ঠ রাব্বানা দোয়া',
+                title: 'দুনিয়া ও আখিরাতের কল্যাণ লাভের দোয়া',
+                arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+                pronunciation: 'রাব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাওঁ ওয়া ফিল আখিরাতি হাসানাতাওঁ ওয়া ক্বিনা আযাবান নার।',
+                meaning: 'হে আমাদের প্রতিপালক! আমাদেরকে দুনিয়াতে কল্যাণ দান করুন, আখিরাতেও কল্যাণ দান করুন এবং আমাদেরকে জাহান্নামের আজাব থেকে রক্ষা করুন।',
+                reference: 'সূরা বাকারা: ২০১',
+                syllables: [
+                    { ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً', bn: 'রাব্বানা আতিনা ফিদ্দুনইয়া হাসানাহ' },
+                    { ar: 'وَفِي الْآخِرَةِ حَسَنَةً', bn: 'ওয়া ফিল আখিরাতি হাসানাহ' },
+                    { ar: 'وَقِنَا عَذَابَ النَّارِ', bn: 'ওয়া ক্বিনা আযাবান নার' }
+                ]
+            },
+            {
+                id: 'd_hajj_talbiyah',
+                category: 'হজ্জ ও ওমরাহ',
+                title: 'হজ্জ ও ওমরাহর তালবিয়াহ',
+                arabic: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+                pronunciation: 'লাব্বাইক আল্লাহুম্মা লাব্বাইক, লাব্বাইকা লা শারীকা লাকা লাব্বাইক, ইন্নাল হামদা ওয়ান নি’মাতা লাকা ওয়াল মুলক, লা শারীকা লাক।',
+                meaning: 'আমি হাজির হে আল্লাহ, আমি হাজির! আপনার কোনো শরীক নেই। নিশ্চয়ই সকল প্রশংসা, নেয়ামত ও রাজত্ব আপনারই।',
+                reference: 'সহীহ বুখারী: ১৫৪৯',
+                syllables: [
+                    { ar: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ', bn: 'লাব্বাইক আল্লাহুম্মা লাব্বাইক' },
+                    { ar: 'لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ', bn: 'লাব্বাইকা লা শারীকা লাকা লাব্বাইক' },
+                    { ar: 'إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ', bn: 'ইন্নাল হামদা ওয়ান নি’মাতা লাকা ওয়াল মুলক' }
+                ]
+            },
+            {
+                id: 'd_rain_nature',
+                category: 'বৃষ্টি ও প্রকৃতি',
+                title: 'বৃষ্টি বর্ষণের সময় পাঠ করার দোয়া',
+                arabic: 'اللَّهُمَّ صَيِّبًا نَافِعًا',
+                pronunciation: 'আল্লাহুম্মা সাইয়্যিবান নাফিআ।',
+                meaning: 'হে আল্লাহ! এই বৃষ্টিকে কল্যাণকর ও উপকারী করুন।',
+                reference: 'সহীহ বুখারী: ১০৩২',
+                syllables: [
+                    { ar: 'اللَّهُمَّ', bn: 'আল্লাহুম্মা' },
+                    { ar: 'صَيِّبًا نَافِعًا', bn: 'সাইয়্যিবান নাফিআ' }
+                ]
+            },
+            {
+                id: 'd_anger_satan',
+                category: 'রাগ ও শয়তান থেকে আশ্রয়',
+                title: 'রাগ দমন ও শয়তানের ওয়াসওয়াসা থেকে মুক্তির দোয়া',
+                arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+                pronunciation: 'আঊযু বিল্লাহি মিনাশ শাইত্বানির রাজীম।',
+                meaning: 'আমি বিতাড়িত শয়তানের অনিষ্ট থেকে আল্লাহর নিকট আশ্রয় প্রার্থনা করছি।',
+                reference: 'সহীহ বুখারী: ৬১১৫',
+                syllables: [
+                    { ar: 'أَعُوذُ بِاللَّهِ', bn: 'আঊযু বিল্লাহি' },
+                    { ar: 'مِنَ الشَّيْطَانِ الرَّجِيمِ', bn: 'মিনাশ শাইত্বানির রাজীম' }
+                ]
+            },
+            {
+                id: 'd_graveyard',
+                category: 'কবর জিয়ারত ও মৃত্যু স্মরণ',
+                title: 'কবর জিয়ারতের মাসনূন দোয়া',
+                arabic: 'السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ',
+                pronunciation: 'আসসালামু আলাইকুম আহলাদ দিয়ারি মিনাল মু’মিনীনা ওয়াল মুসলিমীন, ওয়া ইন্না ইনশাআল্লাহু বিকুম লাহিক্বূন, নাসআলুল্লাহা লানা ওয়া লাকুমুল আফিয়াহ।',
+                meaning: 'হে কবরবাসী মুমিন ও মুসলিমগণ! আপনাদের ওপর শান্তি বর্ষিত হোক। আল্লাহ চাহেন তো আমরাও আপনাদের সাথে মিলিত হব। আমরা আমাদের ও আপনাদের জন্য আল্লাহর নিকট নিরাপত্তা প্রার্থনা করছি।',
+                reference: 'সহীহ মুসলিম: ৯৭৫',
+                syllables: [
+                    { ar: 'السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ', bn: 'আসসালামু আলাইকুম আহলাদ দিয়ার' },
+                    { ar: 'وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ', bn: 'ওয়া ইন্না ইনশাআল্লাহু বিকুম লাহিক্বূন' },
+                    { ar: 'نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ', bn: 'নাসআলুল্লাহা লানা ওয়া লাকুমুল আফিয়াহ' }
+                ]
+            }
+        ];
+
+        const ZIKR_PRESETS = [
+            { id: 'z_subhanallah', label: 'সুবহানাল্লাহ', arabic: 'سُبْحَانَ اللَّهِ', pronunciation: 'সুবহানাল্লাহ', meaning: 'আল্লাহ অতি পবিত্র ও মহান', target: 33, syllables: [{ ar: 'سُبْحَانَ', bn: 'সুব-হা-না' }, { ar: 'اللَّهِ', bn: 'আল্লা-হি' }] },
+            { id: 'z_alhamdulillah', label: 'আলহামদুলিল্লাহ', arabic: 'الْحَمْدُ لِلَّهِ', pronunciation: 'আলহামদুলিল্লাহ', meaning: 'সকল প্রশংসা আল্লাহর জন্য', target: 33, syllables: [{ ar: 'الْحَمْدُ', bn: 'আল-হাম-দু' }, { ar: 'لِلَّهِ', bn: 'লিল্লা-হি' }] },
+            { id: 'z_allahuakbar', label: 'আল্লাহু আকবার', arabic: 'اللَّهُ أَكْبَرُ', pronunciation: 'আল্লাহু আকবার', meaning: 'আল্লাহ সর্বশ্রেষ্ঠ', target: 34, syllables: [{ ar: 'اللَّهُ', bn: 'আল্লা-হু' }, { ar: 'أَكْبَرُ', bn: 'আক-বার' }] },
+            { id: 'z_astaghfirullah', label: 'আস্তাগফিরুল্লাহ', arabic: 'أَسْتَغْفِرُ اللَّهَ', pronunciation: 'আস্তাগফিরুল্লাহ', meaning: 'আমি আল্লাহর কাছে ক্ষমা চাই', target: 100, syllables: [{ ar: 'أَسْتَغْفِرُ', bn: 'আস-তাগ-ফিরু' }, { ar: 'اللَّهَ', bn: 'আল্লা-হা' }] },
+            { id: 'z_durood', label: 'দরূদ শরীফ', arabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ', pronunciation: 'আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিওঁ ওয়া আলা আলি মুহাম্মাদ', meaning: 'হে আল্লাহ! মুহাম্মাদ ﷺ ও তাঁর বংশধরের ওপর রহমত বর্ষণ করুন', target: 100, syllables: [{ ar: 'اللَّهُمَّ صَلِّ', bn: 'আল্লা-হুম্মা সাল্লি' }, { ar: 'عَلَى مُحَمَّدٍ', bn: 'আলা মুহাম্মাদ' }] },
+            { id: 'z_la_ilaha', label: 'লা ইলাহা ইল্লাল্লাহ', arabic: 'لَا إِلَهَ إِلَّا اللَّهُ', pronunciation: 'লা ইলাহা ইল্লাল্লাহ', meaning: 'আল্লাহ ব্যতীত কোনো সত্য উপাস্য নেই', target: 100, syllables: [{ ar: 'لَا إِلَهَ', bn: 'লা ইলা-হা' }, { ar: 'إِلَّا اللَّهُ', bn: 'ইল্লাল্লা-হু' }] }
+        ];
+
+        // =========================================================================
+        // 5. APPLICATION STATE
+        // =========================================================================
+        const savedPrefs = safeGetStorage('bd_dua_prefs_v3', {});
+        const savedTasbih = safeGetStorage('bd_dua_tasbih_v3', {});
+        const savedAlarms = safeGetStorage('bd_dua_alarms_v3', {
+            offset: 0,
+            triggeredToday: {},
+            enabled: {
+                sehriEnd: true,
+                fajr: true,
+                dhuhr: true,
+                asr: true,
+                maghrib: true,
+                isha: true
+            }
+        });
+
+        const state = {
+            activeTab: 'waqt',
+            selectedWaqt: 'fajr',
+            specialOnly: false,
+            divisionId: savedPrefs.divisionId || 'dhaka',
+            customLocation: savedPrefs.customLocation || null,
+            selectedDateStr: new Date().toISOString().slice(0, 10),
+            calMonthViewDate: new Date(),
+            monthlyOpen: false,
+            syllableMode: savedPrefs.syllableMode !== undefined ? savedPrefs.syllableMode : true,
+            showPronunciation: savedPrefs.showPronunciation !== undefined ? savedPrefs.showPronunciation : true,
+            showMeaning: savedPrefs.showMeaning !== undefined ? savedPrefs.showMeaning : true,
+            slowAudio: savedPrefs.slowAudio !== undefined ? savedPrefs.slowAudio : true,
+            fontScale: savedPrefs.fontScale || 100,
+            selectedVoiceURI: savedPrefs.selectedVoiceURI || 'qari_alafasy',
+            darkMode: savedPrefs.darkMode || false,
+            waqtCounts: safeGetStorage('bd_dua_waqt_counts_v3', {}),
+            tasbihZikrId: savedTasbih.zikrId || 'z_subhanallah',
+            tasbihCounts: savedTasbih.counts || {},
+            tasbihTarget: savedTasbih.target || 100,
+            dailyCategory: 'সব',
+            dailySearch: '',
+            playingId: null,
+            activeSyllableKey: null,
+            alarms: savedAlarms
+        };
+
+        function savePrefs() {
+            safeSetStorage('bd_dua_prefs_v3', {
+                divisionId: state.divisionId,
+                customLocation: state.customLocation,
+                syllableMode: state.syllableMode,
+                showPronunciation: state.showPronunciation,
+                showMeaning: state.showMeaning,
+                slowAudio: state.slowAudio,
+                fontScale: state.fontScale,
+                selectedVoiceURI: state.selectedVoiceURI,
+                darkMode: state.darkMode
+            });
+        }
+
+        function saveWaqtCounts() {
+            safeSetStorage('bd_dua_waqt_counts_v3', state.waqtCounts);
+        }
+
+        function saveTasbihState() {
+            safeSetStorage('bd_dua_tasbih_v3', {
+                zikrId: state.tasbihZikrId,
+                counts: state.tasbihCounts,
+                target: state.tasbihTarget
+            });
+        }
+
+        function saveAlarms() {
+            safeSetStorage('bd_dua_alarms_v3', state.alarms);
+        }
+
+        // =========================================================================
+        // 6. CALENDAR, RUNNING WAQT, QIBLA & ALARM RENDERERS
+        // =========================================================================
+        function getActiveLocation() {
+            if (state.customLocation) return state.customLocation;
+            return BD_DIVISIONS.find(d => d.id === state.divisionId) || BD_DIVISIONS[0];
+        }
+
+        function getCurrentRunningWaqtInfo(times) {
+            const now = new Date();
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            if (nowMins >= times.fajr && nowMins < times.sunrise) {
+                return { key: 'fajr', label: 'ফজর' };
+            } else if (nowMins >= times.dhuhr && nowMins < times.asr) {
+                return { key: 'dhuhr', label: 'যোহর' };
+            } else if (nowMins >= times.asr && nowMins < times.maghrib) {
+                return { key: 'asr', label: 'আসর' };
+            } else if (nowMins >= times.maghrib && nowMins < times.isha) {
+                return { key: 'maghrib', label: 'মাগরিব' };
+            } else {
+                return { key: 'isha', label: 'এশা' };
+            }
+        }
+
+        function renderCalendarAndTimers() {
+            const loc = getActiveLocation();
+            const [y, m, d] = state.selectedDateStr.split('-').map(Number);
+            const selDate = new Date(y, m - 1, d);
+            const times = calculateHanafiPrayerTimes(selDate, loc.lat, loc.lng);
+            const runningWaqt = getCurrentRunningWaqtInfo(times);
+
+            document.getElementById('calDistrictTitle').textContent = loc.name;
+            document.getElementById('calDateSubtitle').textContent = `${BN_WEEKDAYS[selDate.getDay()]}, ${toBn(d)} ${BN_MONTHS[m - 1]} ${toBn(y)} • হানাফি (আসর ২ গুণ ছায়া)`;
+            document.getElementById('headerLiveDate').textContent = `${loc.name} • ${toBn(d)} ${BN_MONTHS[m - 1]} ${toBn(y)}`;
+            document.getElementById('currentRunningWaqtBadge').textContent = `চলমান: ${runningWaqt.label}`;
+
+            // Update Qibla angle
+            const qiblaDeg = computeQiblaBearing(loc.lat, loc.lng);
+            const qiblaRounded = Math.round(qiblaDeg);
+            document.getElementById('qiblaDegreeBadge').textContent = `${toBn(qiblaRounded)}°`;
+            document.getElementById('qiblaLocationText').textContent = `${loc.name} থেকে কিবলার কোণ: ${toBn(qiblaDeg.toFixed(1))}° পশ্চিম`;
+            const needle = document.getElementById('qiblaNeedleGroup');
+            if (needle) needle.setAttribute('transform', `rotate(${qiblaRounded} 120 120)`);
+
+            // Sehri & Iftar Cards
+            const sehriIftarEl = document.getElementById('bdSehriIftarGrid');
+            sehriIftarEl.innerHTML = `
+                <div class="bg-charcoalMain text-white rounded-2xl p-3.5 border border-goldWarm/35 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-goldLight uppercase">🌙 সাহরির শেষ সময়</span>
+                        <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5">${formatMinsToBn12h(times.sehriEnd)}</p>
+                    </div>
+                    <button type="button" onclick="toggleSingleAlarm('sehriEnd')" title="সাহরি এলার্ম টগল"
+                        class="w-9 h-9 rounded-xl ${state.alarms.enabled.sehriEnd ? 'bg-goldWarm text-charcoalDeep' : 'bg-white/10 text-stone-400'} font-bold flex items-center justify-center cursor-pointer">
+                        ${state.alarms.enabled.sehriEnd ? '🔔' : '🔕'}
+                    </button>
+                </div>
+                <div class="bg-charcoalMain text-white rounded-2xl p-3.5 border border-goldWarm/35 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-goldLight uppercase">🌇 ইফতারের সময় (মাগরিব)</span>
+                        <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5">${formatMinsToBn12h(times.maghrib)}</p>
+                    </div>
+                    <button type="button" onclick="toggleSingleAlarm('maghrib')" title="ইফতার এলার্ম টগল"
+                        class="w-9 h-9 rounded-xl ${state.alarms.enabled.maghrib ? 'bg-goldWarm text-charcoalDeep' : 'bg-white/10 text-stone-400'} font-bold flex items-center justify-center cursor-pointer">
+                        ${state.alarms.enabled.maghrib ? '🔔' : '🔕'}
+                    </button>
+                </div>
+            `;
+
+            // 6 Prayer Cards with Start & End Times + Active Running Highlight
+            const prayerTiles = [
+                { key: 'fajr', name: 'ফজর', start: times.fajr, end: times.sunrise - 1, alarmKey: 'fajr' },
+                { key: 'sunrise', name: 'সূর্যোদয় / ইশরাক', start: times.sunrise, end: times.zawalStart, alarmKey: null },
+                { key: 'dhuhr', name: 'যোহর', start: times.dhuhr, end: times.asr - 1, alarmKey: 'dhuhr' },
+                { key: 'asr', name: 'আসর (হানাফি)', start: times.asr, end: times.maghrib - 1, alarmKey: 'asr' },
+                { key: 'maghrib', name: 'মাগরিব', start: times.maghrib, end: times.isha - 1, alarmKey: 'maghrib' },
+                { key: 'isha', name: 'এশা', start: times.isha, end: times.sehriEnd, alarmKey: 'isha' }
+            ];
+
+            const tilesGrid = document.getElementById('bdPrayerTilesGrid');
+            tilesGrid.innerHTML = prayerTiles.map(tile => {
+                const isRunning = runningWaqt.key === tile.key;
+                const alarmOn = tile.alarmKey ? !!state.alarms.enabled[tile.alarmKey] : false;
+                return `
+                    <div class="rounded-2xl p-3 border transition shadow-2xs ${
+                        isRunning
+                            ? 'gold-hero-card text-charcoalDeep border-charcoalMain ring-2 ring-goldWarm shadow-md'
+                            : 'bg-white dark:bg-darkCard text-charcoalDeep dark:text-slate-100 border-stone-200/80 dark:border-darkBorder'
+                    }">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold ${isRunning ? 'text-charcoalDeep' : 'text-[#8A6324] dark:text-goldLight'}">${tile.name}</span>
+                            ${isRunning
+                                ? '<span class="px-1.5 py-0.2 rounded-full bg-charcoalMain text-goldLight text-[9px] font-extrabold">চলছে</span>'
+                                : (tile.alarmKey ? `<button type="button" onclick="toggleSingleAlarm('${tile.alarmKey}')" class="text-xs cursor-pointer">${alarmOn ? '🔔' : '🔕'}</button>` : '')
+                            }
+                        </div>
+                        <p class="text-base font-extrabold mt-1">${formatMinsToBn12h(tile.start)}</p>
+                        <p class="text-[10px] font-semibold mt-0.5 ${isRunning ? 'text-charcoalDeep/85' : 'text-stone-500 dark:text-stone-400'}">
+                            শেষ: ${formatMinsToBn12h(tile.end)}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            // Prohibited Times Bar
+            document.getElementById('bdProhibitedBar').innerHTML = `
+                <span class="font-bold text-rose-600 dark:text-rose-400">⚠️ নামাজের নিষিদ্ধ (মাকরুহ) সময়:</span>
+                <span>সূর্যোদয়: <strong>${formatMinsToBn12h(times.sunrise)} – ${formatMinsToBn12h(times.ishraq)}</strong></span>
+                <span>দ্বিপ্রহর: <strong>${formatMinsToBn12h(times.zawalStart)} – ${formatMinsToBn12h(times.dhuhr)}</strong></span>
+                <span>সূর্যাস্ত: <strong>${formatMinsToBn12h(times.maghrib - 15)} – ${formatMinsToBn12h(times.maghrib)}</strong></span>
+            `;
+
+            // Update active alarm count badge
+            const enabledCount = Object.values(state.alarms.enabled).filter(Boolean).length;
+            document.getElementById('activeAlarmCountBadge').textContent = toBn(enabledCount);
+
+            if (state.monthlyOpen) renderMonthlyCalendarTable();
+        }
+
+        function updateLiveCountdownAndAlarms() {
+            const loc = getActiveLocation();
+            const now = new Date();
+            const times = calculateHanafiPrayerTimes(now, loc.lat, loc.lng);
+            const nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+            const milestones = [
+                { key: 'sehriEnd', label: 'সাহরির শেষ সময়', mins: times.sehriEnd },
+                { key: 'fajr', label: 'ফজর', mins: times.fajr },
+                { key: 'dhuhr', label: 'যোহর', mins: times.dhuhr },
+                { key: 'asr', label: 'আসর', mins: times.asr },
+                { key: 'maghrib', label: 'মাগরিব / ইফতার', mins: times.maghrib },
+                { key: 'isha', label: 'এশা', mins: times.isha }
+            ];
+
+            let nextItem = milestones.find(m => m.mins * 60 > nowSecs);
+            let diffSecs = 0;
+            if (nextItem) {
+                diffSecs = nextItem.mins * 60 - nowSecs;
+            } else {
+                const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+                const tmrTimes = calculateHanafiPrayerTimes(tomorrow, loc.lat, loc.lng);
+                nextItem = { key: 'sehriEnd', label: 'সাহরির শেষ সময়', mins: tmrTimes.sehriEnd };
+                diffSecs = (86400 - nowSecs) + tmrTimes.sehriEnd * 60;
+            }
+
+            const hh = String(Math.floor(diffSecs / 3600)).padStart(2, '0');
+            const mm = String(Math.floor((diffSecs % 3600) / 60)).padStart(2, '0');
+            const ss = String(diffSecs % 60).padStart(2, '0');
+
+            document.getElementById('nextPrayerNameLabel').textContent = nextItem.label;
+            document.getElementById('nextPrayerCountdown').textContent = `${toBn(hh)}:${toBn(mm)}:${toBn(ss)}`;
+
+            // Check Alarm Trigger
+            const todayKey = now.toISOString().slice(0, 10);
+            const curMin = now.getHours() * 60 + now.getMinutes();
+            const offset = Number(state.alarms.offset || 0);
+
+            milestones.forEach(m => {
+                if (!state.alarms.enabled[m.key]) return;
+                const targetMin = ((m.mins - offset) + 1440) % 1440;
+                const trigId = `${todayKey}_${m.key}_${offset}`;
+                if (curMin === targetMin && now.getSeconds() === 0 && !state.alarms.triggeredToday[trigId]) {
+                    state.alarms.triggeredToday[trigId] = true;
+                    saveAlarms();
+                    triggerAlarmPopup(m.label, `${loc.name} • ${formatMinsToBn12h(m.mins)}`);
+                }
+            });
+        }
+
+        function triggerAlarmPopup(title, subtitle) {
+            document.getElementById('ringingAlarmTitle').textContent = `${title}-এর সময় হয়েছে`;
+            document.getElementById('ringingAlarmSub').textContent = subtitle;
+            document.getElementById('alarmRingingModal').classList.remove('hidden');
+            playWebAudioChime(660, 0.7);
+            setTimeout(() => playWebAudioChime(880, 0.8), 450);
+        }
+
+        window.toggleSingleAlarm = function(key) {
+            state.alarms.enabled[key] = !state.alarms.enabled[key];
+            saveAlarms();
+            renderCalendarAndTimers();
+            renderAlarmModalList();
+            showToast(state.alarms.enabled[key] ? '🔔 এলার্ম চালু করা হয়েছে' : '🔕 এলার্ম বন্ধ করা হয়েছে');
+        };
+
+        function renderAlarmModalList() {
+            const loc = getActiveLocation();
+            const times = calculateHanafiPrayerTimes(new Date(), loc.lat, loc.lng);
+            const list = [
+                { key: 'sehriEnd', label: '🌙 সাহরির শেষ সময়', time: formatMinsToBn12h(times.sehriEnd) },
+                { key: 'fajr', label: '🌅 ফজর নামাজ', time: formatMinsToBn12h(times.fajr) },
+                { key: 'dhuhr', label: '☀️ যোহর নামাজ', time: formatMinsToBn12h(times.dhuhr) },
+                { key: 'asr', label: '🌤️ আসর নামাজ', time: formatMinsToBn12h(times.asr) },
+                { key: 'maghrib', label: '🌇 মাগরিব ও ইফতার', time: formatMinsToBn12h(times.maghrib) },
+                { key: 'isha', label: '🌙 এশা নামাজ', time: formatMinsToBn12h(times.isha) }
+            ];
+            document.getElementById('alarmItemsList').innerHTML = list.map(item => {
+                const on = !!state.alarms.enabled[item.key];
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-charcoalDeep border border-white/10">
+                        <div>
+                            <p class="text-sm font-bold text-white">${item.label}</p>
+                            <p class="text-xs text-goldLight">${item.time}</p>
+                        </div>
+                        <button type="button" onclick="toggleSingleAlarm('${item.key}')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${
+                                on ? 'bg-goldWarm text-charcoalDeep' : 'bg-white/10 text-stone-300'
+                            }">
+                            ${on ? 'চালু আছে' : 'বন্ধ'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMonthlyCalendarTable() {
+            const loc = getActiveLocation();
+            const y = state.calMonthViewDate.getFullYear();
+            const m = state.calMonthViewDate.getMonth();
+            document.getElementById('calMonthlyTitle').textContent = `${loc.name} — ${BN_MONTHS[m]} ${toBn(y)} চিরস্থায়ী সূচি`;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            let rowsHtml = '';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dObj = new Date(y, m, day);
+                const t = calculateHanafiPrayerTimes(dObj, loc.lat, loc.lng);
+                const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isSelected = iso === state.selectedDateStr;
+                rowsHtml += `
+                    <tr class="${isSelected ? 'bg-goldWarm/25 text-goldLight font-bold' : 'hover:bg-white/5'}">
+                        <td class="p-2.5">${toBn(day)} ${BN_MONTHS[m].slice(0, 4)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.sehriEnd)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.fajr)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.sunrise)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.dhuhr)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.asr)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.maghrib)}</td>
+                        <td class="p-2.5">${formatMinsToBn12h(t.isha)}</td>
+                    </tr>
+                `;
+            }
+            document.getElementById('bdMonthlyRows').innerHTML = rowsHtml;
+        }
+
+        // =========================================================================
+        // 7. DUA CARD BUILDER & SECTION RENDERERS
+        // =========================================================================
+        function buildDuaCardHtml(dua, options = {}) {
+            const { showCounter = false, waqtId = '' } = options;
+            const arabicFontPx = Math.round(24 * (state.fontScale / 100));
+            const bnFontPx = Math.round(14 * (state.fontScale / 100));
+            const isPlayingFull = state.playingId === dua.id && state.activeSyllableKey === null;
+
+            const countKey = `${waqtId}_${dua.id}`;
+            const curCount = state.waqtCounts[countKey] || 0;
+            const target = dua.target || 1;
+            const isDone = curCount >= target;
+
+            let syllablesHtml = '';
+            if (state.syllableMode && Array.isArray(dua.syllables) && dua.syllables.length > 0) {
+                syllablesHtml = `
+                    <div class="mt-3 pt-3 border-t border-stone-200/70 dark:border-darkBorder">
+                        <p class="text-[11px] font-bold text-[#8A6324] dark:text-goldLight mb-1.5">🧩 সিলেবল ও শব্দ-খণ্ড (শুনতে যেকোনো খণ্ডে ট্যাপ করুন):</p>
+                        <div class="flex flex-wrap gap-1.5" dir="rtl">
+                            ${dua.syllables.map((syl, idx) => {
+                                const sylKey = `${dua.id}_s_${idx}`;
+                                const isActiveChip = state.playingId === dua.id && state.activeSyllableKey === sylKey;
+                                return `
+                                    <button type="button"
+                                        data-play-syllable="${escapeHtml(dua.id)}"
+                                        data-syl-key="${escapeHtml(sylKey)}"
+                                        data-syl-ar="${escapeHtml(syl.ar)}"
+                                        data-syl-bn="${escapeHtml(syl.bn)}"
+                                        class="syllable-chip flex-col bg-[#FBF7EE] dark:bg-charcoalDeep border border-goldWarm/40 text-charcoalDeep dark:text-goldLight ${isActiveChip ? 'active-chip' : ''}">
+                                        <span class="font-arabic text-base sm:text-lg font-bold leading-snug">${escapeHtml(syl.ar)}</span>
+                                        <span class="text-[11px] font-semibold text-stone-600 dark:text-stone-300 mt-0.5" dir="ltr">${escapeHtml(syl.bn)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            let counterHtml = '';
+            if (showCounter) {
+                const pct = Math.min(100, Math.round((curCount / target) * 100));
+                counterHtml = `
+                    <div class="mt-4 pt-3 border-t border-stone-200/70 dark:border-darkBorder flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-1 min-w-[140px]">
+                            <div class="flex-1 h-2 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-goldWarm rounded-full transition-all" style="width: ${pct}%"></div>
+                            </div>
+                            <span class="text-xs font-extrabold ${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-300'}">
+                                ${toBn(curCount)} / ${toBn(target)} বার ${isDone ? '✓' : ''}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-reset-dua="${escapeHtml(countKey)}"
+                                class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-300 cursor-pointer">
+                                রিসেট
+                            </button>
+                            <button type="button" data-inc-dua="${escapeHtml(countKey)}" data-target="${target}"
+                                class="px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer tap-pop ${
+                                    isDone
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'bg-charcoalMain hover:bg-charcoalDeep text-goldLight'
+                                }">
+                                ${isDone ? '✓ সম্পন্ন হয়েছে' : '+ ১ গণনা করুন'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <article class="bg-white dark:bg-darkCard rounded-3xl p-4 sm:p-5 shadow-sm border ${
+                    dua.isSpecial
+                        ? 'border-goldWarm bg-gradient-to-br from-[#FFFDF7] to-[#F9F1DF] dark:from-darkCard dark:to-[#322C24]'
+                        : 'border-stone-200/80 dark:border-darkBorder'
+                }">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            ${dua.category ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F7EEDB] dark:bg-charcoalDeep text-[#8A6324] dark:text-goldLight mb-1">${escapeHtml(dua.category)}</span>` : ''}
+                            <h4 class="text-sm sm:text-base font-bold text-charcoalDeep dark:text-white">${escapeHtml(dua.title)}</h4>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button"
+                                data-play-full="${escapeHtml(dua.id)}"
+                                data-full-ar="${escapeHtml(dua.arabic)}"
+                                data-full-bn="${escapeHtml(dua.pronunciation)}"
+                                class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer tap-pop flex items-center gap-1 ${
+                                    isPlayingFull
+                                        ? 'bg-goldWarm text-charcoalDeep ring-2 ring-charcoalMain'
+                                        : 'bg-charcoalMain hover:bg-charcoalDeep text-goldLight'
+                                }">
+                                <span>${isPlayingFull ? '⏹ থামান' : '🔊 শুনুন'}</span>
+                            </button>
+                            <button type="button" data-copy-dua="${escapeHtml(dua.arabic + '\n' + dua.pronunciation + '\nঅর্থ: ' + dua.meaning)}"
+                                class="p-2 rounded-xl bg-ivory hover:bg-stone-200/70 dark:bg-darkBg text-stone-600 dark:text-stone-300 text-xs font-bold cursor-pointer" title="কপি করুন">
+                                📋
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Full Arabic Text Always Visible -->
+                    <div class="bg-[#FBF9F5] dark:bg-charcoalDeep/70 rounded-2xl p-3.5 sm:p-4 border border-stone-200/70 dark:border-darkBorder">
+                        <p class="arabic-text text-right text-charcoalDeep dark:text-goldLight font-semibold" style="font-size: ${arabicFontPx}px;">
+                            ${escapeHtml(dua.arabic)}
+                        </p>
+                    </div>
+
+                    <!-- Full Bangla Pronunciation Directly Below Arabic -->
+                    ${state.showPronunciation ? `
+                        <div class="mt-3 px-3.5 py-2.5 rounded-2xl bg-[#F8F4EA] dark:bg-amber-950/20 border border-goldWarm/30">
+                            <p class="text-[11px] font-bold text-[#8A6324] dark:text-goldLight mb-0.5">বাংলা উচ্চারণ:</p>
+                            <p class="font-semibold text-charcoalDeep dark:text-slate-100 leading-relaxed" style="font-size: ${bnFontPx}px;">
+                                ${escapeHtml(dua.pronunciation)}
+                            </p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Interactive Syllable Breakdown Chips -->
+                    ${syllablesHtml}
+
+                    <!-- Bangla Meaning & Reference -->
+                    ${state.showMeaning ? `
+                        <div class="mt-3 text-stone-700 dark:text-stone-300 leading-relaxed" style="font-size: ${bnFontPx}px;">
+                            <strong class="text-charcoalDeep dark:text-white">অর্থ:</strong> ${escapeHtml(dua.meaning)}
+                        </div>
+                    ` : ''}
+
+                    <div class="mt-2.5 flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
+                        <span>📖 উৎস: ${escapeHtml(dua.reference)}</span>
+                    </div>
+
+                    ${counterHtml}
+                </article>
+            `;
+        }
+
+        function renderWaqtSection() {
+            const grid = document.getElementById('waqtSelectorGrid');
+            if (!grid) return;
+
+            grid.innerHTML = WAQT_META.map(w => {
+                const isSelected = state.selectedWaqt === w.id;
+                const specialsCount = (WAQT_SPECIAL_DUAS[w.id] || []).length;
+                return `
+                    <div class="rounded-2xl p-2.5 border transition flex flex-col justify-between ${
+                        isSelected
+                            ? 'bg-charcoalMain text-white border-goldWarm shadow-md'
+                            : 'bg-ivory dark:bg-darkBg text-charcoalDeep dark:text-slate-200 border-stone-200 dark:border-darkBorder hover:border-goldWarm'
+                    }">
+                        <button type="button" data-select-waqt="${w.id}" class="w-full text-left flex items-center justify-between gap-1 cursor-pointer">
+                            <span class="font-bold text-xs sm:text-sm">${w.icon} ${w.name}</span>
+                            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-goldWarm"></span>' : ''}
+                        </button>
+                        ${specialsCount > 0 ? `
+                            <button type="button" data-select-waqt-special="${w.id}"
+                                class="mt-2 w-full py-1 px-2 rounded-xl text-[10px] font-extrabold transition cursor-pointer tap-pop ${
+                                    isSelected && state.specialOnly
+                                        ? 'bg-goldWarm text-charcoalDeep'
+                                        : 'bg-goldWarm/20 hover:bg-goldWarm/35 text-[#8A6324] dark:text-goldLight border border-goldWarm/40'
+                                }">
+                                ✨ বিশেষ আমল (${toBn(specialsCount)})
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const activeMeta = WAQT_META.find(w => w.id === state.selectedWaqt) || WAQT_META[0];
+            const allDuas = getDuasForWaqt(state.selectedWaqt);
+            const hasSpecials = (WAQT_SPECIAL_DUAS[state.selectedWaqt] || []).length > 0;
+
+            const specialToggleBtn = document.getElementById('toggleSpecialOnlyBtn');
+            if (hasSpecials) {
+                specialToggleBtn.classList.remove('hidden');
+                specialToggleBtn.textContent = state.specialOnly ? '📋 এই ওয়াক্তের সব আমল দেখুন' : '✨ শুধু বিশেষ আমল দেখুন';
+                specialToggleBtn.className = `px-3 py-1 rounded-full text-xs font-extrabold border transition cursor-pointer tap-pop ${
+                    state.specialOnly
+                        ? 'bg-charcoalMain text-goldLight border-goldWarm'
+                        : 'bg-[#FBF6EC] dark:bg-charcoalDeep text-[#8A6324] dark:text-goldLight border-goldWarm/50'
+                }`;
+            } else {
+                specialToggleBtn.classList.add('hidden');
+            }
+
+            const visibleDuas = state.specialOnly ? allDuas.filter(d => d.isSpecial) : allDuas;
+            let completed = 0;
+            allDuas.forEach(d => {
+                if ((state.waqtCounts[`${state.selectedWaqt}_${d.id}`] || 0) >= (d.target || 1)) completed++;
+            });
+
+            document.getElementById('currentWaqtTitle').textContent = state.specialOnly
+                ? `${activeMeta.name} ওয়াক্তের বিশেষ সুন্নাহ আমলসমূহ`
+                : activeMeta.subtitle;
+            document.getElementById('waqtProgressBadge').textContent = `${toBn(completed)} / ${toBn(allDuas.length)} সম্পন্ন`;
+            const pct = allDuas.length ? Math.round((completed / allDuas.length) * 100) : 0;
+            document.getElementById('waqtProgressFill').style.width = `${pct}%`;
+
+            document.getElementById('waqtDuasContainer').innerHTML = visibleDuas
+                .map(dua => buildDuaCardHtml(dua, { showCounter: true, waqtId: state.selectedWaqt }))
+                .join('');
+        }
+
+        // =========================================================================
+        // 8. DIGITAL TASBIH RENDERER
+        // =========================================================================
+        function getAllTasbihItems() {
+            const combined = [...ZIKR_PRESETS];
+            DAILY_DUAS.forEach(d => {
+                combined.push({
+                    id: d.id,
+                    label: `${d.category}: ${d.title}`,
+                    arabic: d.arabic,
+                    pronunciation: d.pronunciation,
+                    meaning: d.meaning,
+                    target: 33,
+                    syllables: d.syllables || []
+                });
+            });
+            return combined;
+        }
+
+        function renderTasbihSection() {
+            const allItems = getAllTasbihItems();
+            const selectEl = document.getElementById('tasbihAllDuasSelect');
+            if (selectEl) {
+                selectEl.innerHTML = allItems.map(item =>
+                    `<option value="${escapeHtml(item.id)}" ${state.tasbihZikrId === item.id ? 'selected' : ''}>${escapeHtml(item.label)}</option>`
+                ).join('');
+            }
+
+            const pillsEl = document.getElementById('zikrPresetGrid');
+            if (pillsEl) {
+                pillsEl.innerHTML = ZIKR_PRESETS.map(z => {
+                    const active = state.tasbihZikrId === z.id;
+                    return `
+                        <button type="button" data-tasbih-zikr="${z.id}"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border transition cursor-pointer ${
+                                active
+                                    ? 'bg-charcoalMain text-goldLight border-goldWarm shadow-xs'
+                                    : 'bg-ivory dark:bg-darkBg text-charcoalDeep dark:text-slate-200 border-stone-200 dark:border-darkBorder'
+                            }">
+                            ${escapeHtml(z.label)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            renderTasbihZikrBox();
+            updateTasbihCounterUI();
+        }
+
+        function renderTasbihZikrBox() {
+            const box = document.getElementById('tasbihZikrBox');
+            if (!box) return;
+            const allItems = getAllTasbihItems();
+            const item = allItems.find(z => z.id === state.tasbihZikrId) || allItems[0];
+            const isPlaying = state.playingId === item.id && state.activeSyllableKey === null;
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold text-[#8A6324] dark:text-goldLight">${escapeHtml(item.label)}</span>
+                    <button type="button"
+                        data-play-full="${escapeHtml(item.id)}"
+                        data-full-ar="${escapeHtml(item.arabic)}"
+                        data-full-bn="${escapeHtml(item.pronunciation)}"
+                        class="px-3 py-1 rounded-xl text-xs font-extrabold bg-charcoalMain text-goldLight cursor-pointer">
+                        ${isPlaying ? '⏹ থামান' : '🔊 শুনুন'}
+                    </button>
+                </div>
+                <p class="arabic-text text-2xl sm:text-3xl font-bold text-charcoalDeep dark:text-goldLight text-center">${escapeHtml(item.arabic)}</p>
+                <p class="text-xs sm:text-sm font-semibold text-stone-700 dark:text-slate-200 mt-2">${escapeHtml(item.pronunciation)}</p>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${escapeHtml(item.meaning)}</p>
+            `;
+        }
+
+        function updateTasbihCounterUI() {
+            const count = state.tasbihCounts[state.tasbihZikrId] || 0;
+            const target = Number(state.tasbihTarget) || 100;
+            document.getElementById('bigTasbihCount').textContent = toBn(count);
+            document.getElementById('bigTasbihTargetLabel').textContent = `লক্ষ্য: ${toBn(target)}`;
+
+            const circumference = 326.72;
+            const ratio = Math.min(1, count / target);
+            const offset = circumference - ratio * circumference;
+            const ring = document.getElementById('tasbihRingCircle');
+            if (ring) ring.style.strokeDashoffset = String(offset);
+        }
+
+        // =========================================================================
+        // 9. DAILY DUAS SECTION RENDERER (ALL CATEGORIES + DROPDOWN)
+        // =========================================================================
+        function renderDailySection() {
+            const categories = ['সব', ...Array.from(new Set(DAILY_DUAS.map(d => d.category)))];
+
+            const catSelect = document.getElementById('dailyCategorySelect');
+            if (catSelect) {
+                catSelect.innerHTML = categories.map(cat => {
+                    const cnt = cat === 'সব' ? DAILY_DUAS.length : DAILY_DUAS.filter(d => d.category === cat).length;
+                    return `<option value="${escapeHtml(cat)}" ${state.dailyCategory === cat ? 'selected' : ''}>${escapeHtml(cat)} (${toBn(cnt)}টি দোয়া)</option>`;
+                }).join('');
+            }
+
+            const pillsEl = document.getElementById('dailyCategoryPills');
+            if (pillsEl) {
+                pillsEl.innerHTML = categories.map(cat => {
+                    const active = state.dailyCategory === cat;
+                    return `
+                        <button type="button" data-daily-cat="${escapeHtml(cat)}"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition cursor-pointer ${
+                                active
+                                    ? 'bg-charcoalMain text-goldLight border-goldWarm shadow-2xs'
+                                    : 'bg-ivory dark:bg-darkBg text-charcoalDeep dark:text-slate-200 border-stone-200 dark:border-darkBorder'
+                            }">
+                            ${escapeHtml(cat)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const q = state.dailySearch.trim().toLowerCase();
+            const filtered = DAILY_DUAS.filter(d => {
+                const matchCat = state.dailyCategory === 'সব' || d.category === state.dailyCategory;
+                if (!matchCat) return false;
+                if (!q) return true;
+                return (
+                    d.title.toLowerCase().includes(q) ||
+                    d.category.toLowerCase().includes(q) ||
+                    d.pronunciation.toLowerCase().includes(q) ||
+                    d.meaning.toLowerCase().includes(q) ||
+                    d.arabic.includes(q)
+                );
+            });
+
+            document.getElementById('dailyDuaCountBadge').textContent = `${toBn(filtered.length)}টি দোয়া`;
+            const container = document.getElementById('dailyDuasContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-darkCard rounded-3xl p-8 text-center border border-stone-200 dark:border-darkBorder">
+                        <p class="text-sm font-bold text-stone-600 dark:text-stone-300">কোনো দোয়া খুঁজে পাওয়া যায়নি। অনুগ্রহ করে অন্য শব্দ দিয়ে খুঁজুন।</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filtered.map(d => buildDuaCardHtml(d)).join('');
+            }
+        }
+
+        // =========================================================================
+        // 10. TOOLBAR & THEME UI SYNC
+        // =========================================================================
+        function syncToolbarAndThemeUI() {
+            document.documentElement.classList.toggle('dark', !!state.darkMode);
+            document.getElementById('sunIcon').classList.toggle('hidden', !state.darkMode);
+            document.getElementById('moonIcon').classList.toggle('hidden', !!state.darkMode);
+
+            function styleToggle(btnId, active) {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                const dot = btn.querySelector('span');
+                if (active) {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-charcoalMain text-goldLight border-goldWarm shadow-2xs';
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-goldWarm';
+                } else {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-ivory dark:bg-darkBg text-stone-600 dark:text-stone-300 border-stone-300 dark:border-darkBorder';
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+                }
+            }
+
+            styleToggle('toggleSyllableBtn', state.syllableMode);
+            styleToggle('togglePronunciationBtn', state.showPronunciation);
+            styleToggle('toggleMeaningBtn', state.showMeaning);
+
+            document.getElementById('audioSpeedText').textContent = state.slowAudio ? 'ধীর (০.৭৫x)' : 'স্বাভাবিক (১.০x)';
+            document.getElementById('fontSizeLabel').textContent = `${toBn(state.fontScale)}%`;
+        }
+
+        function switchMainTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                btn.className = isTarget
+                    ? 'main-tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-goldWarm text-charcoalDeep shadow-sm'
+                    : 'main-tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-stone-200 hover:bg-white/10';
+            });
+
+            document.getElementById('tab-waqt').classList.toggle('hidden', tabName !== 'waqt');
+            document.getElementById('tab-tasbih').classList.toggle('hidden', tabName !== 'tasbih');
+            document.getElementById('tab-daily').classList.toggle('hidden', tabName !== 'daily');
+        }
+
+        // =========================================================================
+        // 11. INITIALIZATION & GLOBAL EVENT LISTENERS
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Populate Divisions Dropdown
+            const divSelect = document.getElementById('bdDivisionSelect');
+            divSelect.innerHTML = BD_DIVISIONS.map(d =>
+                `<option value="${d.id}" ${state.divisionId === d.id && !state.customLocation ? 'selected' : ''}>${d.name}</option>`
+            ).join('') + (state.customLocation ? `<option value="custom" selected>${escapeHtml(state.customLocation.name)}</option>` : '');
+
+            document.getElementById('calDatePicker').value = state.selectedDateStr;
+            document.getElementById('alarmOffsetSelect').value = String(state.alarms.offset || 0);
+            document.getElementById('tasbihTargetSelect').value = String(state.tasbihTarget);
+
+            // Auto-select currently running waqt in Dua tab
+            const initLoc = getActiveLocation();
+            const initTimes = calculateHanafiPrayerTimes(new Date(), initLoc.lat, initLoc.lng);
+            state.selectedWaqt = getCurrentRunningWaqtInfo(initTimes).key;
+
+            populateVoiceSelector();
+            syncToolbarAndThemeUI();
+            renderCalendarAndTimers();
+            renderWaqtSection();
+            renderTasbihSection();
+            renderDailySection();
+            updateLiveCountdownAndAlarms();
+            setInterval(updateLiveCountdownAndAlarms, 1000);
+
+            // Main Tabs
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchMainTab(btn.getAttribute('data-tab')));
+            });
+
+            // Division, Date & GPS
+            divSelect.addEventListener('change', (e) => {
+                if (e.target.value !== 'custom') {
+                    state.divisionId = e.target.value;
+                    state.customLocation = null;
+                    savePrefs();
+                    renderCalendarAndTimers();
+                    updateLiveCountdownAndAlarms();
+                }
+            });
+
+            document.getElementById('calDatePicker').addEventListener('change', (e) => {
+                if (e.target.value) {
+                    state.selectedDateStr = e.target.value;
+                    renderCalendarAndTimers();
+                }
+            });
+
+            document.getElementById('calTodayBtn').addEventListener('click', () => {
+                state.selectedDateStr = new Date().toISOString().slice(0, 10);
+                document.getElementById('calDatePicker').value = state.selectedDateStr;
+                renderCalendarAndTimers();
+            });
+
+            document.getElementById('calGpsBtn').addEventListener('click', () => {
+                if (!navigator.geolocation) {
+                    showToast('আপনার ব্রাউজারে GPS সুবিধা নেই');
+                    return;
+                }
+                showToast('📍 আপনার অবস্থান নির্ণয় করা হচ্ছে...');
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        state.customLocation = {
+                            id: 'custom',
+                            name: `আমার GPS লোকেশন (${toBn(pos.coords.latitude.toFixed(2))}°N)`,
+                            lat: pos.coords.latitude,
+                            lng: pos.coords.longitude
+                        };
+                        savePrefs();
+                        divSelect.innerHTML = BD_DIVISIONS.map(d => `<option value="${d.id}">${d.name}</option>`).join('') +
+                            `<option value="custom" selected>${escapeHtml(state.customLocation.name)}</option>`;
+                        renderCalendarAndTimers();
+                        updateLiveCountdownAndAlarms();
+                        showToast('✅ আপনার লোকেশন অনুযায়ী সময়সূচি আপডেট হয়েছে');
+                    },
+                    () => showToast('⚠️ লোকেশন অনুমতি পাওয়া যায়নি, বিভাগ নির্বাচন করুন')
+                );
+            });
+
+            // Monthly Calendar Toggle
+            document.getElementById('calMonthToggleBtn').addEventListener('click', () => {
+                state.monthlyOpen = !state.monthlyOpen;
+                const panel = document.getElementById('bdMonthlyCalendarPanel');
+                panel.classList.toggle('hidden', !state.monthlyOpen);
+                if (state.monthlyOpen) renderMonthlyCalendarTable();
+            });
+            document.getElementById('calPrevMonthBtn').addEventListener('click', () => {
+                state.calMonthViewDate = new Date(state.calMonthViewDate.getFullYear(), state.calMonthViewDate.getMonth() - 1, 1);
+                renderMonthlyCalendarTable();
+            });
+            document.getElementById('calNextMonthBtn').addEventListener('click', () => {
+                state.calMonthViewDate = new Date(state.calMonthViewDate.getFullYear(), state.calMonthViewDate.getMonth() + 1, 1);
+                renderMonthlyCalendarTable();
+            });
+
+            // Qibla Modal
+            const openQibla = () => document.getElementById('qiblaModal').classList.remove('hidden');
+            const closeQibla = () => document.getElementById('qiblaModal').classList.add('hidden');
+            document.getElementById('openQiblaBtn').addEventListener('click', openQibla);
+            document.getElementById('openQiblaHeroBtn').addEventListener('click', openQibla);
+            document.getElementById('closeQiblaTopBtn').addEventListener('click', closeQibla);
+            document.getElementById('closeQiblaBottomBtn').addEventListener('click', closeQibla);
+
+            // Alarm Modal
+            const openAlarm = () => {
+                renderAlarmModalList();
+                document.getElementById('alarmModal').classList.remove('hidden');
+            };
+            const closeAlarm = () => document.getElementById('alarmModal').classList.add('hidden');
+            document.getElementById('openAlarmModalBtn').addEventListener('click', openAlarm);
+            document.getElementById('heroBellToggleBtn').addEventListener('click', openAlarm);
+            document.getElementById('closeAlarmTopBtn').addEventListener('click', closeAlarm);
+            document.getElementById('closeAlarmBottomBtn').addEventListener('click', closeAlarm);
+            document.getElementById('alarmOffsetSelect').addEventListener('change', (e) => {
+                state.alarms.offset = Number(e.target.value);
+                saveAlarms();
+                showToast('⏰ রিমাইন্ডার সময় সংরক্ষিত হয়েছে');
+            });
+            document.getElementById('enableAllAlarmsBtn').addEventListener('click', () => {
+                Object.keys(state.alarms.enabled).forEach(k => state.alarms.enabled[k] = true);
+                saveAlarms();
+                renderCalendarAndTimers();
+                renderAlarmModalList();
+                showToast('🔔 সব ওয়াক্তের এলার্ম চালু করা হয়েছে');
+            });
+            document.getElementById('testAlarmSoundBtn').addEventListener('click', () => {
+                closeAlarm();
+                triggerAlarmPopup('পরীক্ষামূলক নামাজ রিমাইন্ডার', `${getActiveLocation().name}`);
+            });
+            document.getElementById('dismissAlarmBtn').addEventListener('click', () => {
+                document.getElementById('alarmRingingModal').classList.add('hidden');
+            });
+
+            // Theme & Studio Controls
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                state.darkMode = !state.darkMode;
+                savePrefs();
+                syncToolbarAndThemeUI();
+            });
+            document.getElementById('toggleSyllableBtn').addEventListener('click', () => {
+                state.syllableMode = !state.syllableMode;
+                savePrefs();
+                syncToolbarAndThemeUI();
+                renderWaqtSection();
+                renderDailySection();
+            });
+            document.getElementById('togglePronunciationBtn').addEventListener('click', () => {
+                state.showPronunciation = !state.showPronunciation;
+                savePrefs();
+                syncToolbarAndThemeUI();
+                renderWaqtSection();
+                renderDailySection();
+            });
+            document.getElementById('toggleMeaningBtn').addEventListener('click', () => {
+                state.showMeaning = !state.showMeaning;
+                savePrefs();
+                syncToolbarAndThemeUI();
+                renderWaqtSection();
+                renderDailySection();
+            });
+            document.getElementById('toggleSpeedBtn').addEventListener('click', () => {
+                state.slowAudio = !state.slowAudio;
+                savePrefs();
+                syncToolbarAndThemeUI();
+            });
+            document.getElementById('fontIncBtn').addEventListener('click', () => {
+                state.fontScale = Math.min(140, state.fontScale + 10);
+                savePrefs();
+                syncToolbarAndThemeUI();
+                renderWaqtSection();
+                renderDailySection();
+            });
+            document.getElementById('fontDecBtn').addEventListener('click', () => {
+                state.fontScale = Math.max(80, state.fontScale - 10);
+                savePrefs();
+                syncToolbarAndThemeUI();
+                renderWaqtSection();
+                renderDailySection();
+            });
+
+            // Voice Selector & Test Button
+            document.getElementById('voiceSelectDropdown').addEventListener('change', (e) => {
+                state.selectedVoiceURI = e.target.value;
+                savePrefs();
+                showToast('🎙️ ক্বারী / ভয়েস পরিবর্তিত হয়েছে');
+            });
+            document.getElementById('testVoiceApiBtn').addEventListener('click', () => {
+                speakArabicSnippet('__voice_test__', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', null, 'বিসমিল্লাহির রাহমানির রাহীম');
+            });
+
+            // Special Only Filter & Waqt Reset
+            document.getElementById('toggleSpecialOnlyBtn').addEventListener('click', () => {
+                state.specialOnly = !state.specialOnly;
+                renderWaqtSection();
+            });
+            document.getElementById('resetWaqtProgressBtn').addEventListener('click', () => {
+                getDuasForWaqt(state.selectedWaqt).forEach(d => {
+                    delete state.waqtCounts[`${state.selectedWaqt}_${d.id}`];
+                });
+                saveWaqtCounts();
+                renderWaqtSection();
+                showToast('এই ওয়াক্তের গণনা শূন্য করা হয়েছে');
+            });
+
+            // Tasbih Events
+            document.getElementById('tasbihTargetSelect').addEventListener('change', (e) => {
+                state.tasbihTarget = Number(e.target.value) || 100;
+                saveTasbihState();
+                updateTasbihCounterUI();
+            });
+            document.getElementById('tasbihAllDuasSelect').addEventListener('change', (e) => {
+                state.tasbihZikrId = e.target.value;
+                saveTasbihState();
+                renderTasbihSection();
+            });
+            document.getElementById('bigTasbihTapBtn').addEventListener('click', () => {
+                const nextVal = (state.tasbihCounts[state.tasbihZikrId] || 0) + 1;
+                state.tasbihCounts[state.tasbihZikrId] = nextVal;
+                saveTasbihState();
+                updateTasbihCounterUI();
+                if (nextVal === Number(state.tasbihTarget)) {
+                    playWebAudioChime(740, 0.5);
+                    showToast(`🎉 মাশাআল্লাহ! ${toBn(nextVal)} বার লক্ষ্য পূর্ণ হয়েছে!`);
+                }
+            });
+            document.getElementById('tasbihDecrementBtn').addEventListener('click', () => {
+                const cur = state.tasbihCounts[state.tasbihZikrId] || 0;
+                if (cur > 0) {
+                    state.tasbihCounts[state.tasbihZikrId] = cur - 1;
+                    saveTasbihState();
+                    updateTasbihCounterUI();
+                }
+            });
+            document.getElementById('tasbihResetBtn').addEventListener('click', () => {
+                state.tasbihCounts[state.tasbihZikrId] = 0;
+                saveTasbihState();
+                updateTasbihCounterUI();
+                showToast('তসবিহ শূন্য করা হয়েছে');
+            });
+
+            // Daily Duas Search & Category Dropdown
+            document.getElementById('dailySearchInput').addEventListener('input', (e) => {
+                state.dailySearch = e.target.value;
+                renderDailySection();
+            });
+            document.getElementById('clearDailySearchBtn').addEventListener('click', () => {
+                state.dailySearch = '';
+                state.dailyCategory = 'সব';
+                document.getElementById('dailySearchInput').value = '';
+                renderDailySection();
+            });
+            document.getElementById('dailyCategorySelect').addEventListener('change', (e) => {
+                state.dailyCategory = e.target.value;
+                renderDailySection();
+            });
+
+            // Global Delegated Click Handler for Dynamic Cards
+            document.body.addEventListener('click', (e) => {
+                const waqtBtn = e.target.closest('[data-select-waqt]');
+                if (waqtBtn) {
+                    state.selectedWaqt = waqtBtn.getAttribute('data-select-waqt');
+                    state.specialOnly = false;
+                    renderWaqtSection();
+                    return;
+                }
+
+                const waqtSpecialBtn = e.target.closest('[data-select-waqt-special]');
+                if (waqtSpecialBtn) {
+                    state.selectedWaqt = waqtSpecialBtn.getAttribute('data-select-waqt-special');
+                    state.specialOnly = true;
+                    renderWaqtSection();
+                    return;
+                }
+
+                const playFullBtn = e.target.closest('[data-play-full]');
+                if (playFullBtn) {
+                    speakArabicSnippet(
+                        playFullBtn.getAttribute('data-play-full'),
+                        playFullBtn.getAttribute('data-full-ar'),
+                        null,
+                        playFullBtn.getAttribute('data-full-bn')
+                    );
+                    return;
+                }
+
+                const playSylBtn = e.target.closest('[data-play-syllable]');
+                if (playSylBtn) {
+                    speakArabicSnippet(
+                        playSylBtn.getAttribute('data-play-syllable'),
+                        playSylBtn.getAttribute('data-syl-ar'),
+                        playSylBtn.getAttribute('data-syl-key'),
+                        playSylBtn.getAttribute('data-syl-bn')
+                    );
+                    return;
+                }
+
+                const incBtn = e.target.closest('[data-inc-dua]');
+                if (incBtn) {
+                    const key = incBtn.getAttribute('data-inc-dua');
+                    const target = Number(incBtn.getAttribute('data-target')) || 1;
+                    const next = Math.min(target, (state.waqtCounts[key] || 0) + 1);
+                    state.waqtCounts[key] = next;
+                    saveWaqtCounts();
+                    renderWaqtSection();
+                    if (next === target) showToast('✓ আমলটি সম্পন্ন হয়েছে!');
+                    return;
+                }
+
+                const resetDuaBtn = e.target.closest('[data-reset-dua]');
+                if (resetDuaBtn) {
+                    const key = resetDuaBtn.getAttribute('data-reset-dua');
+                    delete state.waqtCounts[key];
+                    saveWaqtCounts();
+                    renderWaqtSection();
+                    return;
+                }
+
+                const copyBtn = e.target.closest('[data-copy-dua]');
+                if (copyBtn) {
+                    const text = copyBtn.getAttribute('data-copy-dua');
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                    showToast('📋 দোয়া ও উচ্চারণ কপি করা হয়েছে');
+                    return;
+                }
+
+                const tasbihZikrBtn = e.target.closest('[data-tasbih-zikr]');
+                if (tasbihZikrBtn) {
+                    state.tasbihZikrId = tasbihZikrBtn.getAttribute('data-tasbih-zikr');
+                    saveTasbihState();
+                    renderTasbihSection();
+                    return;
+                }
+
+                const dailyCatBtn = e.target.closest('[data-daily-cat]');
+                if (dailyCatBtn) {
+                    state.dailyCategory = dailyCatBtn.getAttribute('data-daily-cat');
+                    renderDailySection();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
